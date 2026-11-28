@@ -246,7 +246,7 @@ export function JourneyChrome({ profile, children }: JourneyChromeProps) {
               <a
                 href={profile.resumePath}
                 download
-                className="journey-btn-primary inline-flex items-center gap-1.5 px-4 min-h-[40px] font-mono text-xs ml-1"
+                className="editorial-btn-primary inline-flex items-center gap-1.5 px-4 min-h-[40px] font-mono text-xs ml-1"
               >
                 <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Resume</span>
@@ -254,7 +254,7 @@ export function JourneyChrome({ profile, children }: JourneyChromeProps) {
             ) : (
               <Link
                 href="/#contact"
-                className="journey-btn-ghost inline-flex items-center gap-1.5 px-4 min-h-[40px] font-mono text-xs ml-1"
+                className="editorial-btn-ghost inline-flex items-center gap-1.5 px-4 min-h-[40px] font-mono text-xs ml-1"
                 title="TODO: Add resume.pdf to public/assets/"
               >
                 <span>Contact</span>

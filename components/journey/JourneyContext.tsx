@@ -152,6 +152,7 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
     root.style.setProperty("--chapter-accent-2", meta.accent2);
     root.style.setProperty("--chapter-accent-contrast", meta.accentContrast);
     root.style.setProperty("--chapter-bg-tint", meta.bgTint);
+    root.style.setProperty("--chapter-canvas-bg", meta.canvasBg);
   }, [activeChapter, activeLens, isStandalonePage]);
 
   useEffect(() => {

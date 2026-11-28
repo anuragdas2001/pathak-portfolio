@@ -35,7 +35,7 @@ function TiltIdCard({ children }: { children: React.ReactNode }) {
       animate={disabled ? { rotateX: 0, rotateY: 0 } : tilt}
       transition={{ type: "spring", stiffness: 260, damping: 24 }}
       style={{ transformPerspective: 900 }}
-      className="journey-card rounded-lg p-6 flex flex-col justify-between gap-4"
+      className="editorial-frame rounded-lg p-6 flex flex-col justify-between gap-4"
     >
       {children}
     </motion.article>

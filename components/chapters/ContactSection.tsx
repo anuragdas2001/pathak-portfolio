@@ -91,7 +91,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
             <button
               type="button"
               onClick={copyEmail}
-              className="journey-btn-ghost inline-flex items-center gap-1.5 px-4 min-h-[44px] font-mono text-xs cursor-pointer"
+              className="editorial-btn-ghost inline-flex items-center gap-1.5 px-4 min-h-[44px] font-mono text-xs cursor-pointer"
             >
               {copied ? (
                 <>
@@ -114,7 +114,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
                 href={social.url}
                 target={social.url.startsWith("http") ? "_blank" : undefined}
                 rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="journey-btn-ghost inline-flex items-center gap-2 px-4 min-h-[44px] font-mono text-xs"
+                className="editorial-btn-ghost inline-flex items-center gap-2 px-4 min-h-[44px] font-mono text-xs"
               >
                 <span>{social.name}</span>
                 <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
@@ -123,7 +123,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
           </div>
         </div>
 
-        <div className="lg:col-span-6 journey-card rounded-xl p-7 space-y-5">
+        <div className="lg:col-span-6 editorial-frame rounded-xl p-7 space-y-5">
           <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#38bdf8]">
             Compose via Mail App (mailto:)
           </h3>
@@ -166,7 +166,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <a
                 href={mailtoHref}
-                className="journey-btn-primary inline-flex items-center gap-2 px-6 min-h-[44px] font-mono text-xs uppercase tracking-wider"
+                className="editorial-btn-primary inline-flex items-center gap-2 px-6 min-h-[44px] font-mono text-xs uppercase tracking-wider"
               >
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Open Email Client</span>
@@ -180,7 +180,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
                     behavior: reducedMotion || skipAnimations ? "auto" : "smooth",
                   })
                 }
-                className="journey-btn-ghost inline-flex items-center gap-1.5 px-4 min-h-[44px] font-mono text-xs cursor-pointer"
+                className="editorial-btn-ghost inline-flex items-center gap-1.5 px-4 min-h-[44px] font-mono text-xs cursor-pointer"
               >
                 <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Back to Top</span>

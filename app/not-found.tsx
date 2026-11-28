@@ -4,7 +4,7 @@ import { ArrowLeft, Compass } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-6 py-24">
-      <div className="journey-card max-w-md w-full rounded-xl p-8 text-center space-y-5">
+      <div className="editorial-frame max-w-md w-full rounded-xl p-8 text-center space-y-5">
         <div className="h-12 w-12 rounded-full border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center mx-auto text-[var(--chapter-accent)]">
           <Compass className="h-6 w-6" aria-hidden="true" />
         </div>
@@ -23,7 +23,7 @@ export default function NotFound() {
 
         <Link
           href="/"
-          className="journey-btn-primary inline-flex items-center gap-2 px-5 min-h-[44px] font-mono text-xs uppercase tracking-wider"
+          className="editorial-btn-primary inline-flex items-center gap-2 px-5 min-h-[44px] font-mono text-xs uppercase tracking-wider"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Return to Prologue</span>

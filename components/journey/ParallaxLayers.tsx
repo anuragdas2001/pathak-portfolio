@@ -11,49 +11,54 @@ interface ParallaxLayersProps {
 }
 
 /**
- * Multi-layer original SVG & gradient atmospheric depth planes per chapter.
+ * Full-bleed multi-speed architectural SVG & atmospheric parallax planes.
  * GSAP ScrollTrigger scrubs `[data-parallax-y]` and `[data-parallax-x]`
- * on desktop viewports only (0.2x, 0.5x, 1.0x, 1.3x speeds).
+ * on desktop viewports only (0.2x, 0.5x, 0.85x, 1.3x speeds).
  */
 export function ParallaxLayers({ number, slug, accent, accent2 }: ParallaxLayersProps) {
   return (
     <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
-      {/* Layer 1 (0.2x): Deep radial chapter mood wash */}
+      {/* Layer 1 (0.2x): Full-viewport atmospheric lighting wash */}
       <div
-        data-parallax-y="-42"
-        className="absolute -inset-24 opacity-90"
+        data-parallax-y="-55"
+        className="absolute -inset-28 opacity-95"
         style={{
-          background: `radial-gradient(ellipse 64% 48% at 84% 16%, color-mix(in srgb, ${accent} 13%, transparent), transparent 65%), radial-gradient(ellipse 56% 44% at 12% 84%, color-mix(in srgb, ${accent2} 9%, transparent), transparent 65%)`,
+          background: `radial-gradient(ellipse 68% 52% at 80% 18%, color-mix(in srgb, ${accent} 16%, transparent), transparent 66%), radial-gradient(ellipse 58% 46% at 14% 82%, color-mix(in srgb, ${accent2} 11%, transparent), transparent 66%)`,
         }}
       />
 
-      {/* Layer 2 (0.8x): Giant editorial ghost chapter numeral */}
+      {/* Layer 2 (0.85x): Monumental editorial ghost numeral */}
       <div
-        data-parallax-y="-115"
-        className="hidden md:block absolute top-14 right-6 lg:right-14 font-serif italic font-semibold text-[11rem] lg:text-[16rem] leading-none select-none opacity-[0.036]"
+        data-parallax-y="-160"
+        className="hidden md:block absolute -top-6 right-4 lg:right-12 font-serif italic font-semibold text-[20vw] leading-[0.82] select-none opacity-[0.045]"
         style={{ color: accent }}
       >
         {number}
       </div>
 
-      {/* Chapter-specific 0.5x midground & 1.3x foreground SVG props */}
+      {/* Chapter-specific full-bleed midground (0.5x) & foreground (1.3x) parallax art */}
       {slug === "school" && (
         <>
-          <div data-parallax-y="-64" className="absolute top-20 right-[9%] opacity-[0.17] text-[#fbbf24]">
-            <svg width="220" height="160" viewBox="0 0 220 160" fill="none">
+          <div data-parallax-y="-75" className="absolute inset-x-0 top-16 opacity-[0.18] text-[#fbbf24]">
+            <svg viewBox="0 0 1440 340" className="w-full h-72" preserveAspectRatio="none" fill="none">
               <path
-                d="M110 38 C80 24, 40 30, 22 44 V132 C40 118, 80 112, 110 128 C140 112, 180 118, 198 132 V44 C180 30, 140 24, 110 38 Z"
+                d="M0 240 Q 360 120, 720 220 T 1440 160"
                 stroke="currentColor"
                 strokeWidth="1.2"
+                strokeDasharray="6 6"
               />
-              <line x1="110" y1="38" x2="110" y2="128" stroke="currentColor" strokeWidth="1" />
+              <circle cx="1160" cy="140" r="95" stroke="currentColor" strokeWidth="1" />
+              <circle cx="1160" cy="140" r="56" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 5" />
             </svg>
           </div>
-          <div data-parallax-y="-140" className="absolute bottom-24 left-[6%] opacity-[0.13] text-[#f59e0b]">
-            <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
-              <rect x="24" y="20" width="96" height="114" rx="3" stroke="currentColor" strokeWidth="1.1" />
-              <rect x="42" y="40" width="60" height="48" stroke="currentColor" strokeWidth="0.9" strokeDasharray="3 4" />
-              <line x1="42" y1="106" x2="98" y2="106" stroke="currentColor" strokeWidth="0.9" />
+          <div data-parallax-y="-180" className="absolute bottom-24 left-[5%] opacity-[0.16] text-[#f59e0b]">
+            <svg width="240" height="220" viewBox="0 0 240 220" fill="none">
+              <path
+                d="M120 48 C82 28, 36 36, 16 54 V166 C36 148, 82 140, 120 160 C158 140, 204 148, 224 166 V54 C204 36, 158 28, 120 48 Z"
+                stroke="currentColor"
+                strokeWidth="1.3"
+              />
+              <line x1="120" y1="48" x2="120" y2="160" stroke="currentColor" strokeWidth="1" />
             </svg>
           </div>
         </>
@@ -61,21 +66,27 @@ export function ParallaxLayers({ number, slug, accent, accent2 }: ParallaxLayers
 
       {slug === "college" && (
         <>
-          <div data-parallax-y="-52" className="absolute bottom-0 inset-x-0 opacity-[0.14] text-[#14b8a6]">
-            <svg viewBox="0 0 1440 220" className="w-full h-44" preserveAspectRatio="none" fill="none">
+          <div data-parallax-y="-65" className="absolute bottom-0 inset-x-0 opacity-[0.18] text-[#14b8a6]">
+            <svg viewBox="0 0 1440 280" className="w-full h-56" preserveAspectRatio="none" fill="none">
               <path
-                d="M0 220 V150 H110 V95 H210 V165 H340 V70 H450 V170 H610 V105 H740 V155 H890 V60 H990 V150 H1140 V100 H1260 V165 H1440 V220"
+                d="M0 280 V185 H90 V110 H185 V200 H310 V75 H430 V205 H585 V125 H725 V190 H875 V65 H995 V175 H1145 V115 H1275 V195 H1440 V280"
                 stroke="currentColor"
-                strokeWidth="1.2"
+                strokeWidth="1.4"
+              />
+              <path
+                d="M0 280 V225 H150 V160 H290 V220 H490 V140 H640 V230 H830 V150 H1040 V215 H1230 V165 H1440 V280"
+                stroke="#38bdf8"
+                strokeWidth="0.9"
+                opacity="0.65"
               />
             </svg>
           </div>
-          <div data-parallax-y="-136" className="absolute top-24 right-[9%] opacity-[0.15] text-[#38bdf8]">
-            <svg width="150" height="190" viewBox="0 0 150 190" fill="none">
-              <rect x="18" y="26" width="114" height="142" rx="10" stroke="currentColor" strokeWidth="1.2" />
-              <circle cx="75" cy="76" r="22" stroke="currentColor" strokeWidth="1" />
-              <line x1="42" y1="120" x2="108" y2="120" stroke="currentColor" strokeWidth="1.1" />
-              <line x1="52" y1="138" x2="98" y2="138" stroke="currentColor" strokeWidth="0.9" />
+          <div data-parallax-y="-165" className="absolute top-28 right-[8%] opacity-[0.17] text-[#38bdf8]">
+            <svg width="200" height="240" viewBox="0 0 200 240" fill="none">
+              <rect x="24" y="34" width="152" height="186" rx="14" stroke="currentColor" strokeWidth="1.2" />
+              <circle cx="100" cy="100" r="30" stroke="currentColor" strokeWidth="1.1" />
+              <line x1="56" y1="154" x2="144" y2="154" stroke="currentColor" strokeWidth="1.2" />
+              <line x1="68" y1="178" x2="132" y2="178" stroke="currentColor" strokeWidth="1" />
             </svg>
           </div>
         </>
@@ -83,26 +94,27 @@ export function ParallaxLayers({ number, slug, accent, accent2 }: ParallaxLayers
 
       {slug === "media" && (
         <>
-          <div data-parallax-x="-75" className="absolute top-12 -left-16 -right-16 opacity-[0.14] text-[#fb923c]">
-            <svg viewBox="0 0 1440 52" className="w-full h-11" preserveAspectRatio="none" fill="none">
-              <rect x="0" y="6" width="1440" height="40" stroke="currentColor" strokeWidth="0.9" />
+          <div data-parallax-x="-90" className="absolute top-14 -left-20 -right-20 opacity-[0.17] text-[#fb923c]">
+            <svg viewBox="0 0 1440 60" className="w-full h-14" preserveAspectRatio="none" fill="none">
+              <rect x="0" y="6" width="1440" height="48" stroke="currentColor" strokeWidth="1" />
               {Array.from({ length: 28 }).map((_, i) => (
-                <rect key={i} x={16 + i * 52} y="14" width="24" height="10" rx="1.5" stroke="currentColor" strokeWidth="0.9" />
+                <rect key={i} x={14 + i * 52} y="16" width="24" height="12" rx="2" stroke="currentColor" strokeWidth="1" />
               ))}
             </svg>
           </div>
-          <div data-parallax-x="75" className="absolute bottom-14 -left-16 -right-16 opacity-[0.12] text-[#ec4899]">
-            <svg viewBox="0 0 1440 52" className="w-full h-11" preserveAspectRatio="none" fill="none">
-              <rect x="0" y="6" width="1440" height="40" stroke="currentColor" strokeWidth="0.9" />
+          <div data-parallax-x="90" className="absolute bottom-16 -left-20 -right-20 opacity-[0.14] text-[#ec4899]">
+            <svg viewBox="0 0 1440 60" className="w-full h-14" preserveAspectRatio="none" fill="none">
+              <rect x="0" y="6" width="1440" height="48" stroke="currentColor" strokeWidth="1" />
               {Array.from({ length: 28 }).map((_, i) => (
-                <rect key={i} x={16 + i * 52} y="28" width="24" height="10" rx="1.5" stroke="currentColor" strokeWidth="0.9" />
+                <rect key={i} x={14 + i * 52} y="32" width="24" height="12" rx="2" stroke="currentColor" strokeWidth="1" />
               ))}
             </svg>
           </div>
-          <div data-parallax-y="-128" className="absolute top-1/3 right-[8%] opacity-[0.16] text-[#ec4899]">
-            <svg width="160" height="120" viewBox="0 0 160 120" fill="none">
-              <circle cx="80" cy="60" r="44" stroke="currentColor" strokeWidth="1.2" />
-              <circle cx="80" cy="60" r="22" stroke="currentColor" strokeWidth="0.9" strokeDasharray="4 4" />
+          <div data-parallax-y="-150" className="absolute top-1/3 right-[7%] opacity-[0.18] text-[#ec4899]">
+            <svg width="220" height="220" viewBox="0 0 220 220" fill="none">
+              <circle cx="110" cy="110" r="88" stroke="currentColor" strokeWidth="1.2" />
+              <circle cx="110" cy="110" r="54" stroke="currentColor" strokeWidth="0.9" strokeDasharray="5 5" />
+              <circle cx="110" cy="110" r="18" stroke="#fb923c" strokeWidth="1.2" />
             </svg>
           </div>
         </>
@@ -111,27 +123,19 @@ export function ParallaxLayers({ number, slug, accent, accent2 }: ParallaxLayers
       {slug === "communication" && (
         <>
           <div
-            data-parallax-y="-48"
-            className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[500px] opacity-[0.12]"
+            data-parallax-y="-55"
+            className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[620px] opacity-[0.14]"
             style={{
               background:
-                "linear-gradient(180deg, rgba(167,139,250,0.34) 0%, rgba(129,140,248,0.05) 55%, transparent 100%)",
-              clipPath: "polygon(38% 0%, 62% 0%, 95% 100%, 5% 100%)",
+                "linear-gradient(180deg, rgba(167,139,250,0.4) 0%, rgba(129,140,248,0.06) 55%, transparent 100%)",
+              clipPath: "polygon(36% 0%, 64% 0%, 98% 100%, 2% 100%)",
             }}
           />
-          <div data-parallax-y="-80" className="absolute top-20 right-[9%] opacity-[0.16] text-[#a78bfa]">
-            <svg width="190" height="190" viewBox="0 0 190 190" fill="none">
-              <circle cx="95" cy="95" r="28" stroke="currentColor" strokeWidth="1.1" />
-              <circle cx="95" cy="95" r="54" stroke="currentColor" strokeWidth="0.9" strokeDasharray="6 6" />
-              <circle cx="95" cy="95" r="82" stroke="currentColor" strokeWidth="0.8" opacity="0.6" />
-            </svg>
-          </div>
-          <div data-parallax-y="-132" className="absolute bottom-24 left-[7%] opacity-[0.14] text-[#818cf8]">
-            <svg width="90" height="130" viewBox="0 0 90 130" fill="none">
-              <rect x="28" y="16" width="34" height="54" rx="17" stroke="currentColor" strokeWidth="1.2" />
-              <path d="M16 54 A29 29 0 0 0 74 54" stroke="currentColor" strokeWidth="1.2" />
-              <line x1="45" y1="83" x2="45" y2="114" stroke="currentColor" strokeWidth="1.2" />
-              <line x1="25" y1="114" x2="65" y2="114" stroke="currentColor" strokeWidth="1.2" />
+          <div data-parallax-y="-95" className="absolute top-20 right-[8%] opacity-[0.18] text-[#a78bfa]">
+            <svg width="240" height="240" viewBox="0 0 240 240" fill="none">
+              <circle cx="120" cy="120" r="36" stroke="currentColor" strokeWidth="1.2" />
+              <circle cx="120" cy="120" r="70" stroke="currentColor" strokeWidth="1" strokeDasharray="6 6" />
+              <circle cx="120" cy="120" r="106" stroke="currentColor" strokeWidth="0.8" opacity="0.65" />
             </svg>
           </div>
         </>
@@ -139,18 +143,18 @@ export function ParallaxLayers({ number, slug, accent, accent2 }: ParallaxLayers
 
       {slug === "teaching" && (
         <>
-          <div data-parallax-y="-66" className="absolute top-20 right-[8%] opacity-[0.16] text-[#34d399]">
-            <svg width="210" height="140" viewBox="0 0 210 140" fill="none">
-              <rect x="14" y="18" width="182" height="104" rx="4" stroke="currentColor" strokeWidth="1.2" />
-              <path d="M40 88 Q74 44, 110 74 T168 48" stroke="currentColor" strokeWidth="1.2" strokeDasharray="5 5" />
+          <div data-parallax-y="-72" className="absolute top-24 right-[7%] opacity-[0.18] text-[#34d399]">
+            <svg width="260" height="180" viewBox="0 0 260 180" fill="none">
+              <rect x="14" y="18" width="232" height="140" rx="6" stroke="currentColor" strokeWidth="1.2" />
+              <path d="M46 114 Q 94 46, 134 96 T 216 56" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" />
             </svg>
           </div>
-          <div data-parallax-y="-126" className="absolute bottom-24 left-[7%] opacity-[0.14] text-[#6ee7b7]">
-            <svg width="120" height="130" viewBox="0 0 120 130" fill="none">
-              <rect x="20" y="14" width="80" height="102" rx="4" stroke="currentColor" strokeWidth="1.1" />
-              <line x1="36" y1="42" x2="84" y2="42" stroke="currentColor" strokeWidth="1" />
-              <line x1="36" y1="62" x2="84" y2="62" stroke="currentColor" strokeWidth="1" />
-              <line x1="36" y1="82" x2="66" y2="82" stroke="currentColor" strokeWidth="1" />
+          <div data-parallax-y="-150" className="absolute bottom-24 left-[6%] opacity-[0.15] text-[#6ee7b7]">
+            <svg width="160" height="180" viewBox="0 0 160 180" fill="none">
+              <rect x="20" y="18" width="116" height="142" rx="6" stroke="currentColor" strokeWidth="1.2" />
+              <line x1="42" y1="54" x2="114" y2="54" stroke="currentColor" strokeWidth="1.1" />
+              <line x1="42" y1="80" x2="114" y2="80" stroke="currentColor" strokeWidth="1.1" />
+              <line x1="42" y1="106" x2="88" y2="106" stroke="currentColor" strokeWidth="1.1" />
             </svg>
           </div>
         </>
@@ -158,74 +162,73 @@ export function ParallaxLayers({ number, slug, accent, accent2 }: ParallaxLayers
 
       {slug === "mca" && (
         <>
-          <div data-parallax-y="-72" className="absolute top-20 right-[8%] opacity-[0.18] text-[#00ff9c]">
-            <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-              <circle cx="100" cy="100" r="72" stroke="currentColor" strokeWidth="1" />
-              <ellipse cx="100" cy="100" rx="34" ry="72" stroke="currentColor" strokeWidth="0.9" />
-              <line x1="28" y1="100" x2="172" y2="100" stroke="currentColor" strokeWidth="0.9" />
-              <circle cx="64" cy="68" r="2.5" fill="currentColor" />
-              <circle cx="138" cy="128" r="2.5" fill="currentColor" />
+          <div data-parallax-y="-85" className="absolute top-20 right-[7%] opacity-[0.2] text-[#00ff9c]">
+            <svg width="250" height="250" viewBox="0 0 250 250" fill="none">
+              <circle cx="125" cy="125" r="96" stroke="currentColor" strokeWidth="1.1" />
+              <ellipse cx="125" cy="125" rx="46" ry="96" stroke="currentColor" strokeWidth="0.9" />
+              <ellipse cx="125" cy="125" rx="96" ry="38" stroke="#00e5ff" strokeWidth="0.8" opacity="0.7" />
+              <circle cx="78" cy="82" r="3" fill="currentColor" />
+              <circle cx="172" cy="162" r="3" fill="#00e5ff" />
             </svg>
           </div>
           <div
-            data-parallax-y="-145"
-            className="absolute bottom-28 left-[6%] font-mono text-[11px] leading-relaxed text-[#00e5ff] opacity-[0.18] select-none"
+            data-parallax-y="-165"
+            className="absolute bottom-28 left-[5%] font-mono text-xs leading-relaxed text-[#00e5ff] opacity-[0.22] select-none"
           >
-            <div>0x4F 0x9A 0xC2 0x11</div>
-            <div>AES-256-GCM // AUTH_BOUNDARY</div>
-            <div>OSINT_ETHICAL_SCOPE</div>
+            <div>0x4F 0x9A 0xC2 0x11 :: AES-256-GCM</div>
+            <div>ETHICAL_OSINT // PASSIVE_RECON</div>
+            <div>RBAC_VERIFIED // ZERO_PII_EXPOSURE</div>
           </div>
         </>
       )}
 
       {slug === "business-hr" && (
         <>
-          <div data-parallax-y="-66" className="absolute top-20 right-[8%] opacity-[0.16] text-[#eab308]">
-            <svg width="200" height="130" viewBox="0 0 200 130" fill="none">
-              <path d="M18 108 L64 76 L104 86 L146 42 L182 22" stroke="currentColor" strokeWidth="1.3" />
-              <circle cx="64" cy="76" r="3.5" fill="currentColor" />
-              <circle cx="104" cy="86" r="3.5" fill="currentColor" />
-              <circle cx="146" cy="42" r="3.5" fill="currentColor" />
-              <circle cx="182" cy="22" r="3.5" fill="currentColor" />
+          <div data-parallax-y="-72" className="absolute top-20 right-[7%] opacity-[0.18] text-[#eab308]">
+            <svg width="260" height="170" viewBox="0 0 260 170" fill="none">
+              <path d="M18 142 L78 96 L132 110 L188 54 L238 24" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="78" cy="96" r="4" fill="currentColor" />
+              <circle cx="132" cy="110" r="4" fill="currentColor" />
+              <circle cx="188" cy="54" r="4" fill="currentColor" />
+              <circle cx="238" cy="24" r="4" fill="currentColor" />
             </svg>
           </div>
-          <div data-parallax-y="-124" className="absolute bottom-24 left-[7%] opacity-[0.14] text-[#93c5fd]">
-            <svg width="150" height="115" viewBox="0 0 150 115" fill="none">
-              <circle cx="34" cy="38" r="11" stroke="currentColor" strokeWidth="1.1" />
-              <circle cx="114" cy="38" r="11" stroke="currentColor" strokeWidth="1.1" />
-              <circle cx="74" cy="86" r="11" stroke="currentColor" strokeWidth="1.1" />
-              <line x1="44" y1="42" x2="104" y2="42" stroke="currentColor" strokeWidth="0.9" />
-              <line x1="40" y1="48" x2="66" y2="76" stroke="currentColor" strokeWidth="0.9" />
-              <line x1="108" y1="48" x2="82" y2="76" stroke="currentColor" strokeWidth="0.9" />
+          <div data-parallax-y="-145" className="absolute bottom-24 left-[6%] opacity-[0.16] text-[#93c5fd]">
+            <svg width="190" height="140" viewBox="0 0 190 140" fill="none">
+              <circle cx="42" cy="44" r="13" stroke="currentColor" strokeWidth="1.2" />
+              <circle cx="148" cy="44" r="13" stroke="currentColor" strokeWidth="1.2" />
+              <circle cx="95" cy="108" r="13" stroke="currentColor" strokeWidth="1.2" />
+              <line x1="55" y1="48" x2="135" y2="48" stroke="currentColor" strokeWidth="1" />
+              <line x1="50" y1="55" x2="86" y2="96" stroke="currentColor" strokeWidth="1" />
+              <line x1="140" y1="55" x2="104" y2="96" stroke="currentColor" strokeWidth="1" />
             </svg>
           </div>
         </>
       )}
 
       {slug === "law" && (
-        <div data-parallax-y="-34" className="absolute top-16 right-[8%] opacity-[0.12] text-[#f5f0e6]">
-          <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
-            <line x1="32" y1="24" x2="32" y2="136" stroke="currentColor" strokeWidth="1.4" />
-            <line x1="64" y1="24" x2="64" y2="136" stroke="currentColor" strokeWidth="1.4" />
-            <line x1="96" y1="24" x2="96" y2="136" stroke="currentColor" strokeWidth="1.4" />
-            <line x1="128" y1="24" x2="128" y2="136" stroke="currentColor" strokeWidth="1.4" />
-            <line x1="16" y1="24" x2="144" y2="24" stroke="currentColor" strokeWidth="1.4" />
-            <line x1="16" y1="136" x2="144" y2="136" stroke="currentColor" strokeWidth="1.4" />
+        <div data-parallax-y="-38" className="absolute top-16 right-[7%] opacity-[0.14] text-[#f5f0e6]">
+          <svg width="210" height="210" viewBox="0 0 210 210" fill="none">
+            <line x1="38" y1="28" x2="38" y2="182" stroke="currentColor" strokeWidth="1.6" />
+            <line x1="82" y1="28" x2="82" y2="182" stroke="currentColor" strokeWidth="1.6" />
+            <line x1="128" y1="28" x2="128" y2="182" stroke="currentColor" strokeWidth="1.6" />
+            <line x1="172" y1="28" x2="172" y2="182" stroke="currentColor" strokeWidth="1.6" />
+            <line x1="20" y1="28" x2="190" y2="28" stroke="currentColor" strokeWidth="1.6" />
+            <line x1="20" y1="182" x2="190" y2="182" stroke="currentColor" strokeWidth="1.6" />
           </svg>
         </div>
       )}
 
       {slug === "future" && (
-        <div data-parallax-y="-58" className="absolute bottom-0 inset-x-0 opacity-[0.22] text-[#38bdf8]">
-          <svg viewBox="0 0 1440 240" className="w-full h-48" preserveAspectRatio="none" fill="none">
-            <path d="M0 228 Q720 100 1440 228" stroke="currentColor" strokeWidth="1.3" />
-            <line x1="720" y1="162" x2="310" y2="240" stroke="#f472b6" strokeWidth="0.9" />
-            <line x1="720" y1="162" x2="1130" y2="240" stroke="#f472b6" strokeWidth="0.9" />
-            <circle cx="720" cy="156" r="28" stroke="#f59e0b" strokeWidth="1.1" />
+        <div data-parallax-y="-65" className="absolute bottom-0 inset-x-0 opacity-[0.25] text-[#38bdf8]">
+          <svg viewBox="0 0 1440 280" className="w-full h-56" preserveAspectRatio="none" fill="none">
+            <path d="M0 264 Q720 112 1440 264" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="720" y1="186" x2="260" y2="280" stroke="#f472b6" strokeWidth="1" />
+            <line x1="720" y1="186" x2="1180" y2="280" stroke="#f472b6" strokeWidth="1" />
+            <circle cx="720" cy="178" r="36" stroke="#f59e0b" strokeWidth="1.3" />
           </svg>
         </div>
       )}
     </div>
   );
 }
-

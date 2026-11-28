@@ -154,7 +154,7 @@ export function BusinessHrChapter({
             {visibleCases.map((cs) => (
               <article
                 key={cs.id}
-                className="journey-card rounded-lg p-6 flex flex-col justify-between gap-4"
+                className="editorial-frame rounded-lg p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2 font-mono text-[11px]">

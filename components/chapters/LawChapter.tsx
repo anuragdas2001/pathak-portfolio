@@ -130,7 +130,7 @@ export function LawChapter({
         {/* Case Notes */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {data.caseNotes.map((note) => (
-            <article key={note.id} className="journey-card rounded-lg p-6 space-y-3">
+            <article key={note.id} className="editorial-frame rounded-lg p-6 space-y-3">
               <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#fda4af]">
                 <span className="inline-flex items-center gap-1.5">
                   <BookText className="h-3.5 w-3.5" aria-hidden="true" />

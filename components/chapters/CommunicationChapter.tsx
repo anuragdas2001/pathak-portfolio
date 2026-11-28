@@ -89,7 +89,7 @@ function VoiceClipRingCard({
   const effectiveRingScale = playing ? ringScale : 1;
 
   return (
-    <div className="journey-card rounded-lg p-6 space-y-4">
+    <div className="editorial-frame rounded-lg p-6 space-y-4">
       {clip.src && (
         <audio ref={audioRef} src={clip.src} preload="none" onEnded={() => setPlaying(false)} />
       )}

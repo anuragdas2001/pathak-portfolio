@@ -126,7 +126,7 @@ export function SchoolChapter({
           {visibleItems.map((item, idx) => (
             <article
               key={item.id}
-              className="polaroid-card journey-card rounded-lg p-4 pb-6 flex flex-col justify-between gap-5"
+              className="polaroid-card editorial-frame rounded-lg p-4 pb-6 flex flex-col justify-between gap-5"
             >
               <div className="space-y-4">
                 <div className="aspect-[4/3] w-full rounded border border-[#f59e0b]/25 bg-[#120f09]/85 flex flex-col items-center justify-center p-4 text-center gap-2">

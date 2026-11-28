@@ -41,7 +41,7 @@ export function FutureChapter({
           {data.horizons.map((item) => (
             <article
               key={item.id}
-              className="journey-card rounded-lg p-6 flex flex-col justify-between gap-6"
+              className="editorial-frame rounded-lg p-6 flex flex-col justify-between gap-6"
             >
               <div className="space-y-3">
                 <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#38bdf8]">

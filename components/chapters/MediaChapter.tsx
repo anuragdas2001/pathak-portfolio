@@ -96,7 +96,7 @@ function AccessibleAudioPlayer({ item }: { item: MediaProjectItem }) {
   }, [playing, item.media?.src]);
 
   return (
-    <div className="journey-card rounded-lg p-6 space-y-4">
+    <div className="editorial-frame rounded-lg p-6 space-y-4">
       <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
         <span className="inline-flex items-center gap-2 text-[#f472b6]">
           <Headphones className="h-3.5 w-3.5" aria-hidden="true" />
@@ -191,7 +191,7 @@ function BeforeAfterSlider({ item }: { item: MediaProjectItem }) {
   };
 
   return (
-    <div className="journey-card rounded-lg p-6 space-y-4">
+    <div className="editorial-frame rounded-lg p-6 space-y-4">
       <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
         <span className="inline-flex items-center gap-2 text-[#fb923c]">
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -389,7 +389,7 @@ export function MediaChapter({
                   setScrubMap((prev) => ({ ...prev, [clip.id]: Math.min(100, Math.max(0, next)) }));
                 }}
                 onMouseLeave={() => setScrubMap((prev) => ({ ...prev, [clip.id]: 0 }))}
-                className="journey-card group rounded-lg p-5 text-left space-y-4 cursor-pointer overflow-hidden"
+                className="editorial-frame group rounded-lg p-5 text-left space-y-4 cursor-pointer overflow-hidden"
               >
                 <div className="relative aspect-video rounded border border-[var(--border)] bg-gradient-to-br from-[#1f1218] via-[#0e0b12] to-[#07090e] overflow-hidden flex flex-col items-center justify-center p-4 text-center">
                   <Film

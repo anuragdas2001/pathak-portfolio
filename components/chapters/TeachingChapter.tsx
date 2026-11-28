@@ -141,7 +141,7 @@ export function TeachingChapter({
         {/* Lesson Cards: Objective -> Method -> Outcome */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {data.lessons.map((lesson) => (
-            <article key={lesson.id} className="journey-card rounded-lg p-6 space-y-4">
+            <article key={lesson.id} className="editorial-frame rounded-lg p-6 space-y-4">
               <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                 <span className="text-[#34d399] font-semibold">{lesson.subject}</span>
                 <span className="text-[var(--text-muted)]">{lesson.level}</span>
@@ -184,7 +184,7 @@ export function TeachingChapter({
             {data.testimonials.map((t) => (
               <blockquote
                 key={t.name}
-                className="journey-card rounded-lg p-5 space-y-2"
+                className="editorial-frame rounded-lg p-5 space-y-2"
               >
                 <p className="text-sm text-[var(--text)] italic">&ldquo;{t.quote}&rdquo;</p>
                 <footer className="font-mono text-xs text-[#6ee7b7]">

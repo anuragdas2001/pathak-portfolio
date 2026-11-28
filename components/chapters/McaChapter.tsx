@@ -260,7 +260,7 @@ export function McaChapter({
               {visibleItems.map((item) => (
                 <article
                   key={item.id}
-                  className="journey-card rounded-lg p-6 flex flex-col justify-between gap-4 bg-[#0b1018]/80"
+                  className="editorial-frame rounded-lg p-6 flex flex-col justify-between gap-4 bg-[#0b1018]/80"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
