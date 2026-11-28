@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "number": "09",
+    "slug": "future",
+    "anchor": "#future",
+    "title": "Future Goals — The Horizon",
+    "subtitle": "Where engineering, creative craft, leadership, and law converge next.",
+    "years": "Next 1 → 5+ Years",
+    "parallelTrack": "Convergence Horizon",
+    "intro": "TODO: Add a one-sentence summary of your long-term mission and how you want these disciplines to converge.",
+    "takeaway": "Every chapter — from classroom to studio, terminal to courtroom — is a building block toward one coherent, multi-disciplinary impact.",
+    "skills": [
+      "Cross-Disciplinary Synthesis",
+      "Systems Thinking",
+      "Ethical Technology & Governance"
+    ],
+    "accent": "#38bdf8",
+    "accent2": "#f472b6",
+    "bgTint": "rgba(56, 189, 248, 0.06)"
+  },
+  "horizons": [
+    {
+      "id": "future-short",
+      "horizon": "Short-Term (1 Year)",
+      "goal": "TODO: Add your real 1-year goal (e.g. completing LLB milestones, shipping AI/security products, publishing creative/research work).",
+      "steps": [
+        "TODO: Concrete step 1",
+        "TODO: Concrete step 2",
+        "TODO: Concrete step 3"
+      ],
+      "connectedChapters": ["mca", "law", "media"],
+      "isTodo": true
+    },
+    {
+      "id": "future-mid",
+      "horizon": "Mid-Term (3–5 Years)",
+      "goal": "TODO: Add your real 3–5 year goal (e.g. role, venture, legal-tech specialization, or leadership track).",
+      "steps": [
+        "TODO: Concrete step 1",
+        "TODO: Concrete step 2",
+        "TODO: Concrete step 3"
+      ],
+      "connectedChapters": ["business-hr", "mca", "law", "teaching"],
+      "isTodo": true
+    },
+    {
+      "id": "future-long",
+      "horizon": "Long-Term Vision",
+      "goal": "TODO: Add your long-term vision connecting technology, media, education, business, and law.",
+      "steps": [
+        "TODO: Long-term pillar 1",
+        "TODO: Long-term pillar 2"
+      ],
+      "connectedChapters": ["school", "college", "media", "communication", "teaching", "mca", "business-hr", "law"],
+      "isTodo": true
+    }
+  ],
+  "closingStatement": "TODO: Add your own personal closing line for visitors reaching the end of the journey."
+}
+

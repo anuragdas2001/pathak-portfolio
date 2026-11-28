@@ -1,122 +1,298 @@
-/**
- * Typed domain models for the Cybersecurity Developer Portfolio.
- * Swap the backing source in `data/portfolioService.ts` to transition
- * from static template data to a CMS, database, or REST/GraphQL API
- * without modifying any UI components.
- */
+export type LensId = "all" | "tech" | "media" | "business" | "legal" | "teaching";
 
-export type ProjectCategory = "TOOL" | "RESEARCH" | "DEFENSE" | "CTF";
+export type ChapterSlug =
+  | "prologue"
+  | "school"
+  | "college"
+  | "media"
+  | "communication"
+  | "teaching"
+  | "mca"
+  | "business-hr"
+  | "law"
+  | "future"
+  | "contact";
 
-export type SkillCategory =
-  | "Offensive & AppSec"
-  | "Defensive & SecOps"
-  | "Cloud & Infra"
-  | "Scripting & Dev";
-
-export type ProficiencyLevel = "Core" | "Advanced" | "Working";
-
-export interface NavItem {
+export interface ContentLink {
   label: string;
-  href: string;
-  ariaLabel: string;
-}
-
-export interface SocialEndpoint {
-  name: "GitHub" | "LinkedIn" | "X" | "Mastodon" | "Email";
-  handle: string;
   url: string;
+  external?: boolean;
 }
 
-export interface OperatorStat {
-  label: string;
-  value: string;
-  detail: string;
+export interface ContentMedia {
+  type: "image" | "video" | "audio" | "document";
+  src?: string;
+  poster?: string;
+  alt?: string;
+  caption?: string;
+  transcript?: string;
+  credits?: string;
+  isPlaceholder?: boolean;
 }
 
-export interface OperatorProfile {
+export interface JourneyItem {
+  id: string;
+  title: string;
+  date: string;
+  description: string;
+  tags: string[];
+  lens: Exclude<LensId, "all">[];
+  category?: string;
+  links?: ContentLink[];
+  media?: ContentMedia;
+  credits?: string;
+  isTodo?: boolean;
+}
+
+export interface ChapterMeta {
+  number: string;
+  slug: ChapterSlug;
+  anchor: string;
+  title: string;
+  subtitle: string;
+  years: string;
+  parallelTrack?: string;
+  intro: string;
+  takeaway: string;
+  skills: string[];
+  accent: string;
+  accent2: string;
+  bgTint: string;
+}
+
+export interface ProfileData {
   name: string;
   handle: string;
-  role: string;
-  specialty: string;
-  tagline: string;
-  bio: string[];
   location: string;
   timezone: string;
   email: string;
-  pgpFingerprint: string;
-  resumeUrl: string;
-  languages: string[];
+  resumePath: string | null;
+  headlineOptions: string[];
+  selectedHeadlineIndex: number;
+  oneLineStory: string;
+  tldrRoles: Array<{
+    label: string;
+    chapterSlug: ChapterSlug;
+    anchor: string;
+    lens: Exclude<LensId, "all">;
+  }>;
+  socials: Array<{
+    name: "GitHub" | "LinkedIn" | "X" | "Email";
+    handle: string;
+    url: string;
+  }>;
+  spineTracks: Array<{
+    label: string;
+    span: string;
+    chapters: ChapterSlug[];
+  }>;
 }
 
-export interface FocusPillar {
-  code: string;
-  title: string;
-  summary: string;
-  techniques: string[];
+export interface SchoolChapterData {
+  meta: ChapterMeta;
+  items: JourneyItem[];
 }
 
-export interface SkillItem {
-  name: string;
-  category: SkillCategory;
-  proficiency: ProficiencyLevel;
-  context: string;
+export interface CollegeChapterData {
+  meta: ChapterMeta;
+  counters: Array<{
+    label: string;
+    value: string;
+    detail: string;
+    isTodo?: boolean;
+  }>;
+  items: JourneyItem[];
+  competitiveProgramming: Array<{
+    platform: string;
+    badge: string;
+    rank: string;
+    topPercentage?: string;
+    details: string;
+  }>;
 }
 
-export interface SecurityProject {
-  id: string;
-  category: ProjectCategory;
-  status: "ACTIVE" | "ARCHIVED" | "LAB";
-  title: string;
-  subtitle: string;
-  description: string;
-  highlights: string[];
-  stack: string[];
-  repoUrl: string;
-  docsUrl?: string;
-}
-
-export interface WriteupEntry {
-  id: string;
-  tag: "APPSEC" | "CLOUD" | "CTF_LAB" | "DETECTION";
-  date: string;
-  readTime: string;
-  title: string;
-  summary: string;
-  takeaways: string[];
-  url: string;
-}
-
-export interface ExperienceEntry {
-  id: string;
-  period: string;
+export interface MediaProjectItem extends JourneyItem {
+  track: "film" | "sound" | "photo" | "writing";
   role: string;
-  organization: string;
-  orgUrl?: string;
-  location: string;
-  summary: string;
-  outcomes: string[];
-  stack: string[];
+  tools: string[];
+  runtime?: string;
+  beforeImage?: string;
+  afterImage?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+  audioTechnique?: string;
+  excerpt?: string;
+  medium?: string;
 }
 
-export interface CredentialEntry {
+export interface MediaChapterData {
+  meta: ChapterMeta;
+  showreel: {
+    title: string;
+    description: string;
+    videoSrc?: string;
+    posterSrc?: string;
+    transcript?: string;
+    duration?: string;
+    isTodo?: boolean;
+  };
+  tools: Array<{
+    name: string;
+    category: string;
+    level: string;
+    isTodo?: boolean;
+  }>;
+  projects: MediaProjectItem[];
+}
+
+export interface SpeakingEventItem extends JourneyItem {
+  format: "Speaking" | "Debate" | "MC / Hosting" | "Presentation" | "Workshop";
+  venue: string;
+  audienceSize?: string;
+  quote?: string;
+}
+
+export interface CommunicationChapterData {
+  meta: ChapterMeta;
+  quotes: Array<{
+    id: string;
+    quote: string;
+    context: string;
+    isTodo?: boolean;
+  }>;
+  events: SpeakingEventItem[];
+  audioClips: Array<{
+    id: string;
+    title: string;
+    date: string;
+    description: string;
+    src?: string;
+    transcript?: string;
+    isTodo?: boolean;
+  }>;
+}
+
+export interface LessonCardItem extends JourneyItem {
+  subject: string;
+  level: string;
+  objective: string;
+  method: string;
+  outcome: string;
+}
+
+export interface TeachingChapterData {
+  meta: ChapterMeta;
+  philosophy: string;
+  mentoringHighlights: Array<{
+    role: string;
+    organization: string;
+    period: string;
+    summary: string;
+    metrics: string[];
+    url?: string;
+  }>;
+  lessons: LessonCardItem[];
+  testimonials: Array<{
+    quote: string;
+    name: string;
+    title: string;
+    company: string;
+    src: string;
+    requiresConfirmation?: boolean;
+  }>;
+}
+
+export interface McaItem extends JourneyItem {
+  kind: "CTF" | "TOOL" | "RESEARCH" | "WRITEUP";
+  methodology: string[];
+  isCrypto?: boolean;
+  cipherPreview?: string;
+}
+
+export interface McaChapterData {
+  meta: ChapterMeta;
+  ethicsStatement: string;
+  focusAreas: Array<{
+    code: string;
+    title: string;
+    summary: string;
+    tags: string[];
+  }>;
+  items: McaItem[];
+  engineeringExperience: Array<{
+    period: string;
+    role: string;
+    organization: string;
+    url?: string;
+    summary: string;
+    highlights: string[];
+    stack: string[];
+  }>;
+  certificationsCount: number;
+  certificatesApiNote: string;
+}
+
+export interface CaseStudyItem extends JourneyItem {
+  pillar: "Business Development" | "Human Resources";
+  context: string;
+  myRole: string;
+  actions: string[];
+  outcome: string;
+}
+
+export interface BusinessHrChapterData {
+  meta: ChapterMeta;
+  pillars: Array<{
+    title: "Business Development" | "Human Resources";
+    summary: string;
+    funnelStages: Array<{ stage: string; detail: string }>;
+  }>;
+  caseStudies: CaseStudyItem[];
+  skillsMatrix: Array<{
+    domain: string;
+    capabilities: string[];
+    isTodo?: boolean;
+  }>;
+}
+
+export interface LawChapterData {
+  meta: ChapterMeta;
+  currentStatus: string;
+  legalInterests: string[];
+  techLawBridge: {
+    title: string;
+    summary: string;
+    focusPoints: string[];
+    isTodo?: boolean;
+  };
+  caseNotes: JourneyItem[];
+  disclaimer: string;
+}
+
+export interface FutureGoalHorizon {
   id: string;
-  code: string;
-  name: string;
-  issuer: string;
-  status: string;
-  notes: string;
+  horizon: "Short-Term (1 Year)" | "Mid-Term (3–5 Years)" | "Long-Term Vision";
+  goal: string;
+  steps: string[];
+  connectedChapters: ChapterSlug[];
+  isTodo?: boolean;
 }
 
-export interface PortfolioData {
-  profile: OperatorProfile;
-  navItems: NavItem[];
-  stats: OperatorStat[];
-  focusPillars: FocusPillar[];
-  skills: SkillItem[];
-  projects: SecurityProject[];
-  writeups: WriteupEntry[];
-  experience: ExperienceEntry[];
-  credentials: CredentialEntry[];
-  socials: SocialEndpoint[];
+export interface FutureChapterData {
+  meta: ChapterMeta;
+  horizons: FutureGoalHorizon[];
+  closingStatement: string;
 }
 
+export interface MasterPortfolioData {
+  profile: ProfileData;
+  school: SchoolChapterData;
+  college: CollegeChapterData;
+  media: MediaChapterData;
+  communication: CommunicationChapterData;
+  teaching: TeachingChapterData;
+  mca: McaChapterData;
+  businessHr: BusinessHrChapterData;
+  law: LawChapterData;
+  future: FutureChapterData;
+}

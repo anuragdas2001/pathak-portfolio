@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "number": "01",
+    "slug": "school",
+    "anchor": "#school",
+    "title": "School — Foundation",
+    "subtitle": "Where curiosity, discipline, and early leadership first took shape.",
+    "years": "TODO: Add real school years (e.g., 2007 — 2019)",
+    "parallelTrack": "Foundation Track",
+    "intro": "TODO: Add a one-sentence summary of your school years, school name, and what sparked your early growth.",
+    "takeaway": "TODO: Add what you learned during school — e.g. curiosity across disciplines, teamwork, and balancing academics with co-curriculars.",
+    "skills": [
+      "TODO: Add confirmed school skills (e.g., Debate, Leadership, Athletics, Mathematics)"
+    ],
+    "accent": "#f59e0b",
+    "accent2": "#fbbf24",
+    "bgTint": "rgba(245, 158, 11, 0.06)"
+  },
+  "items": [
+    {
+      "id": "school-academics-todo",
+      "title": "TODO: Academic Milestone / Board Results",
+      "date": "TODO: Year",
+      "category": "Academics",
+      "description": "TODO: Add your verified school name, board/stream, and any academic distinctions you wish to share.",
+      "tags": ["Academics", "TODO"],
+      "lens": ["tech", "legal"],
+      "media": {
+        "type": "image",
+        "alt": "Placeholder for school milestone photo or certificate",
+        "caption": "TODO: Add scanned certificate or school photo (with consent if people appear)",
+        "isPlaceholder": true
+      },
+      "isTodo": true
+    },
+    {
+      "id": "school-leadership-todo",
+      "title": "TODO: School Leadership Role",
+      "date": "TODO: Year",
+      "category": "Leadership",
+      "description": "TODO: Add house captain, prefect, club coordinator, or event organization responsibilities.",
+      "tags": ["Leadership", "Responsibility", "TODO"],
+      "lens": ["business", "teaching"],
+      "isTodo": true
+    },
+    {
+      "id": "school-arts-sports-todo",
+      "title": "TODO: Arts, Sports & Competitions",
+      "date": "TODO: Year",
+      "category": "Competitions",
+      "description": "TODO: Add inter-school debates, quizzes, science exhibitions, sports tournaments, or creative competitions.",
+      "tags": ["Sports", "Arts", "Competitions", "TODO"],
+      "lens": ["media"],
+      "isTodo": true
+    }
+  ]
+}
+

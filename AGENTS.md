@@ -1,146 +1,316 @@
-# CLAUDE.md — Portfolio Redesign: Cybersecurity Theme
+# CLAUDE.md — Master Portfolio: "The Journey"
 
 ## Mission
 
-Revamp this existing portfolio website into a polished, aesthetic **cybersecurity-themed** experience. The result should feel like a security researcher's command center: dark, sharp, technical, and confident, without becoming cluttered, gimmicky, or hard to read.
+Build (or revamp) my website into **one master portfolio** that tells the story of my life and growth as a sequence of chapters, from school to college, my creative and media work, communication and teaching, my MCA and security work, business and HR, my LLB, and finally my future goals.
 
-Visitors (recruiters, hiring managers, peers) must still be able to find who I am, what I've built, and how to contact me within seconds. **Style serves content, never the reverse.**
+The site must feel like **one cohesive story with one design system**, while each chapter has its own mood (accent color, texture, and UI motif). A visitor should be able to scroll the whole journey or jump straight to the part they care about (for example a recruiter jumping to MCA, or a film client jumping to Media).
 
----
+Style serves content. Every chapter must be easy to scan, honest, and accurate.
 
-## Step 0 — Understand the project before changing anything
-
-1. Inspect the repo: identify the framework/tooling (plain HTML/CSS/JS, React, Next.js, Vite, Astro, Svelte, Tailwind, etc.), package manager, build/dev commands, and folder structure.
-2. List every page/section that exists today (hero, about, skills, projects, experience, certifications, blog, contact, etc.).
-3. Note existing assets: logo, profile photo, resume PDF, favicon, social links, analytics, SEO tags.
-4. Run the dev server once to confirm the baseline works before editing.
-5. Create a new git branch (e.g. `redesign/cyber-theme`) so the original design is easy to restore.
-
-**Do not switch frameworks, rewrite the stack, or restructure routing.** Work within what is already there.
+**Ambition level: award-winning.** The target is an Awwwards / FWA / CSS Design Awards caliber experience: original art direction, immersive WebGL (**Three.js**), cinematic scroll choreography (**GSAP**), and fluid UI motion (**Framer Motion**). Those awards judge design, usability, creativity, and content together, so the motion and 3D must never cost usability, readability, or performance. See "Award-level interaction stack" below for the full rules.
 
 ---
 
-## Hard rules (never violate)
+## Step 0 — Inspect before building
 
-- **Preserve all content**: text, project descriptions, links, images, resume, and contact details stay accurate. Rewording is allowed only for section labels and microcopy that fit the theme (see "Voice").
-- **Preserve functionality**: navigation, routing, forms, downloads, and external links must keep working.
-- **No new heavy dependencies** (animation libraries, 3D engines, UI kits) without asking first. Prefer CSS and small vanilla JS. Fonts via Google Fonts or `@fontsource` are fine.
-- **Accessibility is mandatory** (see below). A cool look that fails contrast or keyboard use is a failed redesign.
-- **Respect `prefers-reduced-motion`**: all non-essential animation must be disabled or reduced for those users.
-- **Never fake real security claims**: no fabricated certifications, CVEs, bug bounty results, or "hacked by" gimmicks. Terminal output shown on the site is decorative and must be clearly harmless.
-- **Never add anything that looks like malware, phishing, or a real exploit**, and no scripts that scan, probe, or phone home to third parties.
+1. Check whether a portfolio project already exists in this repo. If yes, identify the framework, package manager, folder structure, and build/dev commands, then run it once to confirm the baseline works.
+2. List existing pages, sections, assets (photos, videos, audio, resume PDF, logos), links, and SEO tags. Anything real that already exists must be carried over.
+3. Create a git branch (e.g. `feat/master-portfolio`) so the original is easy to restore.
+4. If nothing exists yet, **propose a stack and wait for my approval** before scaffolding. Because I want Three.js, GSAP, and Framer Motion, the recommended default is **Next.js (React) + TypeScript + Tailwind CSS**, with `three`, `@react-three/fiber`, `@react-three/drei`, `gsap` (with ScrollTrigger), and `framer-motion` (now published as `motion`; use whichever package name is current), and all content stored in Markdown/JSON files (see "Content model").
+
+Do not switch frameworks or rewrite routing on an existing project without asking. If the existing project is not React-based (Framer Motion and React Three Fiber need React), tell me the options (migrate to React, or use vanilla Three.js + GSAP only) and wait for my decision.
 
 ---
 
-## Design direction
+## Honesty and ethics rules (highest priority)
 
-### Overall vibe
-Dark terminal / SOC dashboard / red-team toolkit. Think: `htop`, Kali, Hack The Box, a threat-intel console. Clean grid layout, monospaced accents, glowing edges, subtle scanlines, restrained neon.
+- **Never invent facts about me.** No made-up achievements, marks, awards, certifications, clients, view counts, metrics, job titles, or case results. If a detail is missing, insert a clearly marked placeholder (`TODO: add ...`) and list it in the final summary.
+- **Legal chapter**: I am a law student / LLB candidate unless I state otherwise. Do not imply I am a practising advocate. Include a short footer note on that chapter: *"Content is for portfolio purposes and is not legal advice."*
+- **OSINT / security chapter**: show only ethical work (labs, CTFs, lawful research, my own tools, writeups). Never display real personal data about any private individual (no real names, phone numbers, addresses, photos, or social handles of people who haven't consented). Blur or fully anonymise any screenshots. No working exploit code or credential dumps.
+- **Media chapter**: only use footage, music, and images I own or have rights to. Add credits where needed. Flag any asset whose rights are unclear instead of using it.
+- **Photos of other people** (classmates, students, event attendees): use only with consent; otherwise leave a placeholder.
+- No tracking scripts, third-party embeds, or analytics unless I approve them.
 
-### Color palette (define as CSS variables / theme tokens)
+---
 
-| Token | Value | Use |
-|---|---|---|
-| `--bg` | `#0a0e14` | Page background |
-| `--bg-elevated` | `#0f1620` | Cards, panels, nav |
-| `--border` | `#1c2733` | Hairlines, dividers |
-| `--text` | `#c9d1d9` | Body text |
-| `--text-muted` | `#6b7a90` | Secondary text |
-| `--accent` | `#00ff9c` | Primary neon green (links, CTAs, highlights) |
-| `--accent-2` | `#00e5ff` | Cyan (secondary highlights, hover states) |
-| `--danger` | `#ff2e63` | Alerts, "critical" tags, error states |
-| `--warn` | `#ffb000` | Warnings, "medium" tags |
+## Information architecture (chapters in order)
 
-Rules:
-- Use the neon accent **sparingly** (roughly 5–10% of the visual surface). Most of the page stays dark and calm.
-- Body text must meet WCAG AA contrast (4.5:1) against its background. Muted text must still be readable (3:1 minimum for large/secondary text; verify, don't assume).
-- Glow effects (`box-shadow`, `text-shadow`) are decoration only; never the sole indicator of state.
+The home page is a long, scroll-driven journey. Each chapter also has its own deep-link anchor (and a dedicated sub-page if the content is large).
 
-### Typography
-- **Headings / labels / code-like accents**: a monospace face, e.g. `JetBrains Mono` or `Fira Code`.
-- **Body copy**: a clean sans, e.g. `Inter` (or system UI stack as fallback) for readability.
-- Use letter-spacing and uppercase on small labels (`// SECTION`, tags, nav items) for a technical feel.
-- Keep line length ~60–75 characters for body paragraphs; generous line-height (1.6+).
+| # | Chapter | Slug | Purpose |
+|---|---|---|---|
+| 0 | Prologue (hero + quick summary) | `/` | Who I am, what I do, one-line story, key CTAs |
+| 1 | School | `#school` | Early achievements and foundation |
+| 2 | College | `#college` | College achievements, activities, leadership |
+| 3 | Media & Creative | `#media` | Video, film, sound, photo, writing |
+| 4 | Communication & Personality Development | `#communication` | Speaking, PD, presence |
+| 5 | Teaching | `#teaching` | Teaching skills, mentoring, curriculum |
+| 6 | MCA — Tech & Security | `#mca` | OSINT, cryptography, and related work |
+| 7 | BDM & HR | `#business-hr` | Business development and people/HR |
+| 8 | LLB — Law | `#law` | Legal studies and interests |
+| 9 | Future Goals | `#future` | Roadmap and vision |
+| — | Contact | `#contact` | Clear, simple, always reachable |
 
-### Layout and components
-- **Background**: faint grid or dot pattern, plus an optional very low-opacity scanline overlay. Both pure CSS where possible.
-- **Navigation**: sticky, slim, translucent dark bar with a blurred backdrop; nav items styled like terminal paths or commands (e.g. `~/about`, `./projects`). Show a clear active state.
-- **Hero**: terminal-window component with a short typed sequence (e.g. `$ whoami` → name, `$ cat role.txt` → title, `$ ls skills/`), a blinking cursor, and two clear CTAs (View Projects / Contact). The typing effect must be skippable/static for reduced-motion users and must not delay content for screen readers.
-- **Cards** (projects, certs, experience): dark elevated panels with a 1px border, small corner "brackets" or a top status strip, a hover state with accent border glow and a slight lift. Include tech-stack chips styled like tags/badges.
-- **Skills section**: render as a "toolkit" grid or progress-style bars grouped by category (Offensive, Defensive, Networking, Scripting, Cloud, etc.), using only skills that already appear in the existing portfolio.
-- **Project cards**: optional severity-style labels (e.g. `[CTF]`, `[TOOL]`, `[RESEARCH]`, `[WRITEUP]`) derived from the real project type.
-- **Buttons**: sharp or slightly rounded (2–4px radius), outlined neon by default, filled on hover, visible focus ring.
-- **Footer**: minimal, with a terminal-style line (e.g. `© <year> — session secured`), social links, and a back-to-top link.
-- **Optional extras** (only if they stay tasteful and performant):
-  - Subtle animated "matrix rain" or particle network canvas in the hero background, low opacity, paused when off-screen and disabled for reduced motion.
-  - Glitch effect on the name or logo on hover only (CSS clip-path / text-shadow, ~300ms).
-  - Section headers with a prefix like `01 // ABOUT`.
-  - A small "system status" widget (e.g. `STATUS: ONLINE · OPEN TO WORK`), only if that matches my real availability. Ask me if unsure.
+Ask me to confirm the **real years / timeline** for each chapter. Some chapters overlap in real life (for example media work continues throughout), so where it helps, show chapters on a "journey spine" with small parallel-track labels instead of pretending they are strictly sequential.
+
+---
+
+## Prologue (Hero) — spec
+
+- Headline with my name and a single clear line that captures the multi-disciplinary identity (draft options and let me pick; do not invent credentials).
+- A short **"TL;DR" strip** with 3–5 role tags (e.g. Creator · Technologist · Educator · Business · Law) that link to the matching chapters.
+- Primary CTAs: **Start the journey** (scroll to chapter 1), **Download resume** (if a PDF exists), **Contact**.
+- An optional **lens filter** (All / Tech / Media / Business / Legal / Teaching) that highlights and filters projects and skills across the site, so a visitor can see only what's relevant to them.
+
+---
+
+## Chapter specs
+
+For every chapter, use this structure: **chapter number + title → one-sentence intro → highlights → evidence (projects, media, certificates) → skills → "what I learned" takeaway**. Keep each chapter's text short and scannable.
+
+### 1. School — "Foundation"
+- Achievement timeline (year, title, short description, optional certificate or photo).
+- Categories: academics, sports, arts, competitions, leadership roles.
+- Mood: warm amber/gold, soft paper texture, nostalgic but clean.
+- UI motif: polaroid-style cards or a notebook-tab timeline.
+
+### 2. College — "Growth"
+- Same timeline pattern, with additional groups: events organised, clubs/committees, awards, internships, fests, leadership.
+- Mood: teal / deep blue, a more energetic and modern feel.
+- UI motif: ID-card or badge-style achievement cards; a counter row (events, awards, roles) **only with real numbers I provide**.
+
+### 3. Media & Creative — "The Studio"
+Skills to showcase (show only those I confirm): video editing, Adobe Premiere Pro, cinematic work and film making, content writing, sound design, audio manipulation, Photoshop and photo editing, and related tools I add.
+- **Showreel** at the top (self-hosted or a privacy-friendly embed; lazy-load, no autoplay with sound, always provide a poster image).
+- **Sub-sections**:
+  - *Film & Video*: project cards with thumbnail, role, tools, runtime, and a play modal.
+  - *Sound Design & Audio*: custom accessible audio players with waveform visuals and a short note on technique (e.g. layering, mixing, noise reduction). Provide transcripts or captions where there is speech.
+  - *Photo Editing*: before/after drag sliders (keyboard accessible).
+  - *Writing*: featured pieces with title, medium, and short excerpt or link (respect copyright and do not paste full third-party text).
+- **Software/Tools strip**: Premiere Pro, Photoshop, and others I confirm, shown as proficiency chips (no fake percentages; use Beginner / Intermediate / Advanced only if I confirm).
+- Mood: cinematic. Letterbox bars, subtle film grain, a warm orange + magenta accent, high contrast.
+- UI motif: a **timeline-editor** layout (tracks and clips) for the project gallery, hover scrubbing on thumbnails.
+
+### 4. Communication & Personality Development — "The Voice"
+- Speaking engagements, debates, MCs/hosting, presentations, workshops attended or delivered.
+- Embed or link recordings where I have them; otherwise list the events with date and context.
+- Skills: public speaking, storytelling, interpersonal skills, confidence, facilitation (confirmed ones only).
+- Mood: soft violet / indigo with calm, spacious layout.
+- UI motif: quote cards and a speaking-engagement list with small audience-size/venue labels (only if provided).
+
+### 5. Teaching — "The Classroom"
+- Teaching philosophy (draft from my notes; let me edit), subjects/levels taught, sample lessons or materials, mentoring experience.
+- Testimonials **only if I supply real ones** with permission.
+- Optional downloadable sample (lesson plan, slides) if I provide one.
+- Mood: fresh green with a chalkboard-inspired dark panel.
+- UI motif: lesson cards with objective, method, and outcome.
+
+### 6. MCA — "The Lab" (Tech & Security)
+- Focus areas: OSINT, cryptography, and other MCA topics I confirm (networking, programming, databases, cloud, etc.).
+- Content types: projects, CTF results, lab writeups, tools I built, certifications, research notes.
+- Show the **methodology** (how I approach a problem), not sensitive details.
+- Mood: **cybersecurity theme** — near-black background `#0a0e14`, neon green `#00ff9c` and cyan `#00e5ff` accents, monospace headings (JetBrains Mono / Fira Code), subtle grid and scanline overlay, terminal-style cards.
+- UI motif: terminal window (decorative, harmless typed commands like `$ whoami`), severity-style tags (`[CTF]`, `[TOOL]`, `[RESEARCH]`, `[WRITEUP]`), small encrypted-text reveal animation on hover for cryptography items.
+- Respect all OSINT/security ethics rules above.
+
+### 7. BDM & HR — "The Business"
+- Two clear sub-blocks: **Business Development** (outreach, partnerships, sales/lead work, strategy, pitching) and **HR** (recruitment, onboarding, people operations, training, engagement).
+- Use short **case-study cards**: Context → My role → Actions → Outcome. Include numbers only if real.
+- Mood: navy + muted gold, clean corporate typography, lots of white space.
+- UI motif: process/funnel diagrams and a simple skills matrix.
+
+### 8. LLB — "The Law"
+- Current year/semester, interests (e.g. cyber law, IP, corporate, constitutional), moot courts, legal writing, internships, research papers (confirmed ones only).
+- A short "Where law meets tech" bridge block connecting LLB with MCA (only if it reflects my real interests; ask me).
+- Mood: deep burgundy + ivory, a serif display font for headings, restrained and formal.
+- UI motif: clean case-note cards; a subtle scales-of-justice line icon (original, not a copied logo).
+- Include the "not legal advice" note.
+
+### 9. Future Goals — "The Horizon"
+- Roadmap with short-term (1 year), mid-term (3–5 years), and long-term vision, each with a goal and the concrete steps/skills to reach it.
+- Draft wording from what I share; do not invent ambitions. Ask me for the real goals.
+- Mood: iridescent gradient horizon that blends the previous chapters' accent colors.
+- UI motif: a path/road or constellation that connects back to earlier chapters, showing how all skills combine.
+
+### Contact
+- Email, social/professional links, optional simple form (only with a privacy-respecting backend I approve; otherwise use `mailto:`).
+- A friendly closing line and a back-to-top control.
+
+---
+
+## Master design system
+
+### One base, many moods
+Define a shared base of design tokens (spacing scale, radius, type scale, shadows, motion durations). Each chapter overrides only a small set of CSS variables:
+
+```
+--chapter-accent
+--chapter-accent-2
+--chapter-bg-tint
+--chapter-font-display
+```
+
+As the user scrolls, update the active chapter via `IntersectionObserver` and let the accent smoothly cross-fade (300–500 ms). The base layout, spacing, and text styles stay identical so the site feels unified.
+
+### Shared base
+- Dark base theme by default (`--bg: #0b0d12`, elevated surface `#12151c`, border `#1f2430`, text `#d7dce5`, muted `#8a94a6`), with an optional light-mode toggle if time allows.
+- Body font: a clean sans (Inter or system UI). Display fonts may change per chapter (limit to 3 families total site-wide for performance).
+- Consistent card component with a chapter-colored top border and hover lift.
+- Consistent section header pattern: `01 / SCHOOL` style label, big title, one-line intro.
+
+### Navigation (the "journey" mechanic)
+- **Sticky left progress rail** (desktop) or a compact top progress bar (mobile) with one dot per chapter; active chapter highlighted; clicking jumps to it. Dots must have accessible names (`aria-label="Chapter 3: Media & Creative"`).
+- Slim top nav with the chapter names, a "jump to chapter" menu, and a resume button.
+- Smooth scrolling, with `scroll-margin-top` set so headings are not hidden under the nav.
+- A "Back to top" and "Next chapter" control at the end of each chapter.
 
 ### Motion
-- Duration 150–300ms for UI transitions; easing `ease-out`.
-- Scroll-reveal for sections: fade + 12–20px translate, once per element.
-- No autoplaying loops that distract from reading. Anything looping must be low-contrast and ignorable.
-
-### Voice / microcopy
-Light terminal and infosec flavor in labels only, for example:
-- About → `whoami`
-- Projects → `./projects`
-- Skills → `toolkit`
-- Contact → `connect --secure`
-Keep real content (bios, descriptions) professional and unchanged. Don't overdo hacker clichés.
+- Scroll-reveal (fade + 12–20 px translate, once per element).
+- Per-chapter signature micro-interactions as listed above, each under ~400 ms, never blocking content.
+- **Everything animated must be disabled or reduced under `prefers-reduced-motion`.**
+- This is the minimum motion layer. Advanced 3D, scroll choreography, and page transitions are specified in **"Award-level interaction stack"** below.
 
 ---
 
-## Accessibility checklist (must pass)
+## Award-level interaction stack (Three.js · GSAP · Framer Motion)
 
-- [ ] Semantic HTML landmarks (`header`, `nav`, `main`, `section`, `footer`) and a logical heading order.
-- [ ] Full keyboard navigation with a clearly visible `:focus-visible` style (use the accent color, 2px+ outline).
-- [ ] Color contrast meets WCAG AA for text and interactive elements.
-- [ ] Decorative layers (scanlines, grid, rain canvas, glows) use `aria-hidden="true"` / `pointer-events: none` and never block clicks or text selection.
-- [ ] Typing/terminal animation: real text exists in the DOM for screen readers; animation is purely visual.
-- [ ] `@media (prefers-reduced-motion: reduce)` disables typing, glitch, rain, parallax, and scroll-reveal animations.
-- [ ] All images have meaningful `alt` text (empty `alt=""` for decorative ones).
-- [ ] Touch targets at least 44×44px on mobile.
+These three libraries are **approved** for this project. Use each for what it does best, and keep the site fully usable without them.
 
-## Responsiveness and performance
+### Who does what (avoid overlap)
 
-- Mobile-first. Test at 360px, 768px, 1024px, and 1440px widths. No horizontal scrolling at any size.
-- Collapse the nav into an accessible mobile menu (button with `aria-expanded`, closes on Escape and on link click).
-- Keep Lighthouse targets: **Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90**.
-- Self-host or preload fonts, use `font-display: swap`, and limit font weights to what's needed (e.g. 400/500/700).
-- Prefer CSS over JS for effects; lazy-load below-the-fold images; keep any canvas effect at a capped frame rate and pause it when the tab is hidden.
-- Keep the final CSS organized: design tokens first, then base, layout, components, utilities, and finally motion/reduced-motion overrides.
+| Library | Owns | Examples |
+|---|---|---|
+| **Three.js** (via `@react-three/fiber` + `@react-three/drei`) | All WebGL | Hero scene, per-chapter 3D objects, particle fields, shader effects, image distortion, camera fly-through |
+| **GSAP** (+ ScrollTrigger) | Scroll-driven and timeline choreography | Pinned sections, scrubbed timelines, horizontal scroll galleries, split-text reveals, text-scramble effects, SVG line drawing, preloader timeline, chapter color transitions, camera path progress |
+| **Framer Motion** | React UI and state-driven motion | Route/page transitions (`AnimatePresence`), layout and shared-element animations, video modal expand/collapse, nav and menu, hover/tap/focus springs, magnetic buttons, custom cursor, 3D tilt cards |
+
+Rules for combining them:
+- **Never animate the same property on the same element with two libraries.** If GSAP owns an element's transform, Framer Motion must not touch it (wrap in a separate element if needed).
+- Use **GSAP for scroll-driven** motion and **Framer Motion for state/interaction-driven** motion.
+- Drive Three.js from **one shared scroll-progress value** (written by ScrollTrigger into a ref or store, read inside `useFrame`). Do not call React `setState` every frame.
+- In React, create GSAP animations with `useGSAP` (or `gsap.context()`) and clean up on unmount; kill ScrollTriggers on route changes; register plugins once; call `ScrollTrigger.refresh()` after fonts, images, and layout settle.
+
+### 3D architecture
+- Use **one persistent, fixed, full-viewport `<Canvas>`** behind the content that transitions between chapter scenes, rather than many canvases (browsers limit WebGL contexts). Keep `pointer-events: none` except where a scene needs interaction.
+- Load the 3D bundle with a **dynamic import (SSR disabled) after first paint**, so the DOM hero text is the LCP element and never waits on WebGL.
+- Performance: cap pixel ratio (`dpr={[1, 1.75]}`), use `PerformanceMonitor` to degrade quality adaptively, use `frameloop="demand"` when a scene is static, use instancing for particles, avoid real-time shadows unless essential, dispose geometries, materials, and textures on unmount, and keep shaders simple.
+- Assets: compress models (Draco/meshopt GLTF) and textures (KTX2/WebP). Total 3D asset budget about **3 MB or less**. Create any models or textures myself in code or use assets with clear licenses, and credit them.
+- **Fallbacks are mandatory**: when WebGL is unavailable, `prefers-reduced-motion` is set, `Save-Data` is on, the device is low-end (low `hardwareConcurrency` / `deviceMemory`), or the screen is small, show a static poster or CSS-gradient version of each scene instead of the live 3D.
+- **Essential text, links, and controls are always real DOM**, never drawn only inside the canvas.
+
+### Signature moments (propose these, build them, and let me pick favorites)
+
+| Where | Idea |
+|---|---|
+| Global | Short, **skippable** preloader (under about 2.5 s, never blocks content); smooth page transitions; custom cursor (off on touch devices); magnetic buttons |
+| Prologue | Hero 3D scene reacting to cursor (e.g. a particle field or morphing form that resolves into my name); GSAP split-text intro |
+| School | Paper-unfold / page-flip reveals; soft-parallax polaroid cards |
+| College | Badge/ID cards with 3D tilt (Framer Motion springs) |
+| Media | WebGL hover distortion on project thumbnails; pinned horizontal "film strip" scroll; shared-element expand into a video modal; audio-reactive visualizer (plays only on user action) |
+| Communication | Audio-reactive waveform or ring using the Web Audio API for sample clips (user-initiated playback only) |
+| Teaching | Chalk-style SVG stroke-draw animations |
+| MCA | Three.js wireframe globe or node-network graph (decorative OSINT metaphor, no real data); GSAP text-scramble "decrypt" effect for cryptography items; brief glitch on hover |
+| BDM & HR | Funnel and node diagrams that draw themselves on scroll |
+| LLB | Deliberately restrained: elegant fades and ink-line draws, minimal motion |
+| Future Goals | Scroll-scrubbed **camera fly-through along a path** whose waypoints are the earlier chapters, ending on the horizon |
+
+Smooth scrolling (e.g. Lenis, the usual companion to ScrollTrigger) is **not pre-approved**: ask me first. If added, it must preserve keyboard scrolling, anchor links, and browser find-in-page, and be disabled for reduced-motion users.
+
+### Guardrails
+- **No scroll hijacking** that breaks native scroll, anchor links, or keyboard navigation (Space, PageDown, arrows, Tab). Provide a "skip animation / skip to content" link.
+- **Photosensitivity**: nothing flashes more than 3 times per second (WCAG 2.3.1). Keep glitch effects to short bursts at moderate contrast.
+- **Vestibular safety**: under `prefers-reduced-motion`, remove camera movement, parallax, and large translations; keep simple opacity or color fades.
+- **Budgets**: initial JS for first paint about 200 KB gzipped or less (excluding the lazy-loaded 3D chunk); LCP under 2.5 s and CLS under 0.1 on a mid-range phone; hold about 60 fps on a mid-range laptop and degrade gracefully on phones.
+- Check for memory leaks when moving between chapters and routes. Add a dev-only FPS/stats overlay that is removed from production builds.
+- Test the fallback path as carefully as the full experience.
+
+---
+
+## Content model (keep content out of code)
+
+Store all content in editable files so I can update the site without touching components:
+
+```
+content/
+  profile.json            # name, tagline, links, resume path
+  school.json             # achievements[]
+  college.json            # achievements[]
+  media/
+    projects.json         # video/film/sound/photo/writing items
+  communication.json
+  teaching.json
+  mca.json                # projects, ctfs, certifications
+  business-hr.json
+  law.json
+  future.json
+public/assets/            # images, video posters, audio, resume.pdf
+```
+
+Each achievement/project item should support: `title`, `date`, `description`, `tags`, `lens` (tech/media/business/legal/teaching), `links`, `media`, `credits`. Create the schema first, fill in with clearly marked `TODO` placeholders, and then ask me for the real data chapter by chapter.
+
+---
+
+## Accessibility (must pass)
+
+- Semantic landmarks and a logical heading order (one `h1`).
+- Keyboard navigable everywhere, with a visible `:focus-visible` ring in the chapter accent.
+- WCAG AA contrast in every chapter theme, including light-on-accent buttons. Test each chapter's palette, not just the base.
+- Video: captions or transcripts; no autoplay with sound; pause control for any looping background video.
+- Audio players and before/after sliders fully operable by keyboard and screen readers.
+- Decorative layers (grain, scanlines, grid, particles) use `aria-hidden="true"` and `pointer-events: none`.
+- Meaningful `alt` text for images; empty `alt` for decorative ones.
+- Touch targets at least 44 × 44 px.
+
+## Performance
+
+- Mobile-first; test at 360, 768, 1024, and 1440 px with no horizontal scroll.
+- Lighthouse targets: **Performance ≥ 90 on desktop and ≥ 80 on mobile, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90** (measured with 3D enabled; the reduced-motion/fallback version should score ≥ 90 on mobile).
+- Lazy-load images, video, and audio below the fold; use modern formats (AVIF/WebP), responsive `srcset`, and video posters. Never autoload large media.
+- Self-host fonts with `font-display: swap`; limit weights.
+- Prefer CSS over JS for simple effects, and reserve Three.js, GSAP, and Framer Motion for moments that need them. Pause canvases and timelines when off-screen or when the tab is hidden, and code-split each library so it loads only where used.
+- Heavy media (full films, long audio) should link out or load on demand, not ship in the main bundle.
+
+## SEO and sharing
+
+- Unique `<title>` and meta description for the home page and each sub-page; Open Graph and Twitter card tags with a proper preview image.
+- Clean, readable URLs; sitemap and `robots.txt`; `theme-color` meta; favicon set.
+- Structured data (`Person`) with only facts I have confirmed.
 
 ---
 
 ## Implementation workflow
 
-1. **Tokens first**: add the color, typography, spacing, radius, and shadow tokens as CSS variables (or extend the Tailwind/theme config if the project uses it).
-2. **Global styles**: background, base typography, links, selection color (`::selection` in accent), scrollbar styling (thin, dark, accent thumb), focus styles.
-3. **Layout shell**: header/nav, footer, section wrappers, and container widths.
-4. **Hero** with terminal component.
-5. **Section by section**: About → Skills → Projects → Experience/Certs → Contact, one at a time, checking the browser after each.
-6. **Polish**: hover/focus states, scroll-reveal, optional effects, favicon and `theme-color` meta (`#0a0e14`), Open Graph image if one exists.
-7. **Audit**: run the accessibility checklist, test responsive breakpoints, run Lighthouse, fix issues.
-8. **Cleanup**: remove dead CSS, unused assets, and console logs; ensure the build passes with no warnings introduced by my changes.
+1. Confirm the stack, install the approved libraries (`three`, `@react-three/fiber`, `@react-three/drei`, `gsap`, `framer-motion`/`motion`), then set up tokens (base + per-chapter variables).
+2. Build the layout shell: nav, progress rail, footer, and chapter wrapper component with the section header pattern.
+3. Define the content schema and placeholder data files for every chapter.
+4. Build the Prologue/hero.
+5. Build chapters **one at a time in order** (School → College → Media → Communication → Teaching → MCA → BDM & HR → LLB → Future), checking the browser after each.
+6. Implement the chapter-theme transition on scroll and the lens filter, then add the persistent 3D canvas, GSAP scroll choreography, and Framer Motion page transitions, with the fallback path built alongside each effect rather than afterward.
+7. Polish: hover/focus states, reveal animations, favicon, OG image, 404 page.
+8. Audit: accessibility checklist, responsive tests, Lighthouse, and a read-through for any claim I did not provide.
+9. Clean up: remove dead code and unused assets; make sure the build passes without new warnings.
 
-Make small, focused commits per step (e.g. `style: add cyber theme tokens`, `feat: terminal hero`).
+Make small commits per step (e.g. `feat: chapter theme system`, `feat: media showreel section`).
 
 ---
 
 ## Definition of done
 
-- The site visibly reads as a cohesive cybersecurity brand: dark theme, mono accents, neon highlights, terminal motifs.
-- All original content, links, and functionality are intact.
-- Passes the accessibility checklist and Lighthouse targets above.
-- Looks and works well on mobile and desktop.
+- One cohesive site with all nine chapters plus contact, each with its own mood but a shared design system.
+- Smooth journey navigation (progress rail, deep links, next/previous chapter).
+- Content lives in data files; no invented facts, and every missing detail is a visible `TODO` listed in the summary.
+- Media is optimised, accessible, and rights-checked.
+- Passes the accessibility checklist and Lighthouse targets; works on mobile and desktop.
+- Three.js, GSAP, and Framer Motion are used with clear responsibilities, no property conflicts, no leaks, and a working fallback for reduced-motion, low-end, and no-WebGL users.
+- The experience feels award-caliber (distinctive art direction, polished transitions, memorable signature moments) without hurting readability or performance.
 - Build and dev server run cleanly.
-- A short summary is provided at the end: what changed, which files were touched, any decisions that need my input (e.g. availability badge, optional matrix-rain effect), and how to revert (switch back to the original branch).
+- Final summary lists: what was built, the files touched, content I still need to provide, decisions awaiting my input, and how to revert.
 
 ## Ask me before
 
-- Adding any new dependency or build step.
-- Adding content I didn't provide (new bio lines, stats, badges, certifications).
-- Removing any existing section or page.
-- Using any third-party script, embed, or tracker.
+- Adding any dependency **beyond the approved stack** (`three`, `@react-three/fiber`, `@react-three/drei`, `gsap` + ScrollTrigger, `framer-motion`/`motion`), such as smooth-scroll libraries (e.g. Lenis), postprocessing, Lottie, or UI kits, and any third-party script, embed, tracker, or backend (including a contact form service). Check the current license terms of any GSAP plugin before using it.
+- Adding any content I did not provide, including bios, stats, skill levels, testimonials, or future goals.
+- Removing existing sections or pages from a current project.
+- Using any music, footage, font, or image whose license is unclear.
+- Publishing or deploying anything.

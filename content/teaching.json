@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "number": "05",
+    "slug": "teaching",
+    "anchor": "#teaching",
+    "title": "Teaching — The Classroom",
+    "subtitle": "Translating complex systems into intuitive mental models for learners.",
+    "years": "May 2024 — Oct 2024 (+ TODO: add earlier/later teaching)",
+    "parallelTrack": "Educator & Mentor Track",
+    "intro": "Mentoring 250+ aspiring engineers taught me that true mastery is measured by how clearly you can help someone else succeed.",
+    "takeaway": "Teaching forces precision: breaking down state, architecture, and debugging into calm, repeatable steps.",
+    "skills": [
+      "Technical Mentoring",
+      "React & JavaScript Pedagogy",
+      "Code Review & Architecture Feedback",
+      "Doubt Resolution (500+ resolved)",
+      "TODO: Add curriculum / lesson design skills"
+    ],
+    "accent": "#34d399",
+    "accent2": "#6ee7b7",
+    "bgTint": "rgba(52, 211, 153, 0.06)"
+  },
+  "philosophy": "TODO: Draft for your review — 'Meet learners where they are, build from first principles rather than memorised syntax, and treat every debugging session as a shared investigation.' Edit with your own teaching philosophy.",
+  "mentoringHighlights": [
+    {
+      "role": "Teaching Assistant (React & JavaScript)",
+      "organization": "Coding Ninjas",
+      "period": "May 2024 — Oct 2024",
+      "summary": "Mentored aspiring software engineers and enforced institutional code quality across React and modern JavaScript curriculums.",
+      "metrics": [
+        "Mentored 250+ students across React, Redux Toolkit, Vite, and JavaScript fundamentals",
+        "Resolved 500+ technical doubts with structured debugging guidance",
+        "Reviewed 100+ student capstone projects for architecture and clean code practices",
+        "Maintained a 4.9/5 performance rating"
+      ],
+      "url": "https://codingninjas.com"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-react-state",
+      "title": "TODO: Sample Lesson Plan / Workshop (e.g., React State & Component Design)",
+      "date": "2024",
+      "subject": "React & Modern JavaScript",
+      "level": "Beginner → Intermediate",
+      "objective": "TODO: Add specific learning objective or upload downloadable slides/notes.",
+      "method": "Live debugging walkthroughs, incremental mental models, and structured capstone reviews.",
+      "outcome": "Helped 250+ learners ship cleaner capstone architectures.",
+      "description": "TODO: Attach downloadable lesson plan PDF or slides if you wish to share sample teaching material.",
+      "tags": ["React", "Mentoring", "Pedagogy"],
+      "lens": ["teaching", "tech"],
+      "isTodo": true
+    },
+    {
+      "id": "lesson-other-todo",
+      "title": "TODO: Additional Subjects / Workshops Taught",
+      "date": "TODO: Year",
+      "subject": "TODO: Subject",
+      "level": "TODO: Level",
+      "objective": "TODO: Objective",
+      "method": "TODO: Method",
+      "outcome": "TODO: Outcome",
+      "description": "TODO: Add any school/college tutoring, communication workshops, or security study groups.",
+      "tags": ["Teaching", "TODO"],
+      "lens": ["teaching"],
+      "isTodo": true
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "As a Teaching Assistant, Anurag mentored over 250 students with patience and technical rigor. His 4.9/5 rating reflects his mastery of React and JavaScript fundamentals.",
+      "name": "Siddharth Verma (TODO: confirm consent/keep?)",
+      "title": "Lead Instructor",
+      "company": "Coding Ninjas",
+      "src": "/testimonials/siddharth.png",
+      "requiresConfirmation": true
+    }
+  ]
+}
+

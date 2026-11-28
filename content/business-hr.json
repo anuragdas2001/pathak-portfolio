@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "number": "07",
+    "slug": "business-hr",
+    "anchor": "#business-hr",
+    "title": "BDM & HR — The Business",
+    "subtitle": "Connecting technical execution with partnerships, growth funnels, recruitment, and people ops.",
+    "years": "TODO: Add years for BDM & HR roles",
+    "parallelTrack": "Business & People Track",
+    "intro": "TODO: Add a one-sentence intro summarizing your hands-on experience across Business Development Management (BDM) and Human Resources (HR).",
+    "takeaway": "TODO: Add your core business/HR takeaway — aligning client outcomes with structured hiring, onboarding, and team culture.",
+    "skills": [
+      "Client Outreach & Partnerships (TODO: confirm)",
+      "Product Pitching & Lead Generation",
+      "Talent Screening & Onboarding",
+      "HRMS & Recruiting Workflow Design",
+      "Creative Team KPI Operations"
+    ],
+    "accent": "#eab308",
+    "accent2": "#93c5fd",
+    "bgTint": "rgba(30, 58, 95, 0.14)"
+  },
+  "pillars": [
+    {
+      "title": "Business Development",
+      "summary": "Outreach, partnerships, solution pitching, lead-generation optimization, and bridging client needs with engineering delivery.",
+      "funnelStages": [
+        { "stage": "01. Discovery & Outreach", "detail": "TODO: Confirm outreach channels & ICP research" },
+        { "stage": "02. Pitch & Scoping", "detail": "Solution framing & technical-business alignment" },
+        { "stage": "03. Onboarding & Contracts", "detail": "Streamlined onboarding & contract workflows (e.g. CrystalStone / Collabglam)" },
+        { "stage": "04. Retention & KPIs", "detail": "Telemetry, dispute resolution & measurable outcomes" }
+      ]
+    },
+    {
+      "title": "Human Resources",
+      "summary": "Recruitment pipelines, candidate shortlisting automation, onboarding, people operations, and performance/KPI enablement.",
+      "funnelStages": [
+        { "stage": "01. Talent Sourcing", "detail": "TODO: Confirm roles hired & sourcing channels" },
+        { "stage": "02. Screening & Evaluation", "detail": "Built QuidAI (35% faster recruiter shortlisting)" },
+        { "stage": "03. Onboarding & Scheduling", "detail": "Built Vryno Bookings (60% less manual scheduling)" },
+        { "stage": "04. People Ops & Engagement", "detail": "Engineered Vryno HRMS & Studio KPI Tracker" }
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "bdm-case-todo",
+      "pillar": "Business Development",
+      "title": "TODO: Business Development / Partnerships Case Study",
+      "date": "TODO: Year",
+      "description": "TODO: Replace with a real BDM engagement — outreach, client pitching, partnerships, or revenue/pipeline contribution.",
+      "context": "TODO: Organization & market context",
+      "myRole": "TODO: Your exact BDM title & scope",
+      "actions": [
+        "TODO: Action 1 (outreach / partnership / pitch)",
+        "TODO: Action 2 (negotiation / onboarding)"
+      ],
+      "outcome": "TODO: Real verified outcome (no invented numbers)",
+      "tags": ["BDM", "Partnerships", "Strategy", "TODO"],
+      "lens": ["business"],
+      "isTodo": true
+    },
+    {
+      "id": "hr-case-systems",
+      "pillar": "Human Resources",
+      "title": "HR Tech & Recruiting Enablement (QuidAI & Vryno HRMS)",
+      "date": "Verified Engineering Context",
+      "description": "Designed and engineered recruiting screening and enterprise HRMS workflows alongside HR/hiring teams.",
+      "context": "High-volume B2B recruiting and multi-calendar interview coordination.",
+      "myRole": "Software Engineer collaborating on HR & Recruiting workflows (TODO: add direct HR/people ops roles if held).",
+      "actions": [
+        "Automated candidate screening & resume evaluation in QuidAI",
+        "Integrated Google, Microsoft, and Zoom calendar booking flows in Vryno Bookings",
+        "Optimized Vryno HRMS modules for HR teams"
+      ],
+      "outcome": "35% faster shortlisting, 60% reduction in manual scheduling, and 45% HR efficiency gain.",
+      "tags": ["HRMS", "Recruitment", "People Ops"],
+      "lens": ["business", "tech"]
+    },
+    {
+      "id": "hr-people-todo",
+      "pillar": "Human Resources",
+      "title": "TODO: Direct HR / Recruitment / Training Case Study",
+      "date": "TODO: Year",
+      "description": "TODO: Add your direct HR work (interviews conducted, onboarding programs, team engagement, or training initiatives).",
+      "context": "TODO: Team size & hiring goal",
+      "myRole": "TODO: HR / People Operations role",
+      "actions": [
+        "TODO: Action 1",
+        "TODO: Action 2"
+      ],
+      "outcome": "TODO: Verified outcome",
+      "tags": ["Recruitment", "Onboarding", "Training", "TODO"],
+      "lens": ["business", "teaching"],
+      "isTodo": true
+    }
+  ],
+  "skillsMatrix": [
+    {
+      "domain": "Business Development",
+      "capabilities": [
+        "Lead-gen web & funnel optimization",
+        "Client onboarding workflows",
+        "TODO: Confirm B2B outreach, pitching, account management"
+      ],
+      "isTodo": true
+    },
+    {
+      "domain": "HR & People Operations",
+      "capabilities": [
+        "Recruiting & HRMS workflow design",
+        "Technical mentoring & evaluation (250+ students)",
+        "TODO: Confirm direct hiring, onboarding, policy ops"
+      ],
+      "isTodo": true
+    }
+  ]
+}
+

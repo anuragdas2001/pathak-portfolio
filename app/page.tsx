@@ -1,24 +1,32 @@
-import { getPortfolioData } from "@/data/portfolioService";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { SkillsSection } from "@/components/sections/SkillsSection";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { WriteupsSection } from "@/components/sections/WriteupsSection";
-import { ExperienceSection } from "@/components/sections/ExperienceSection";
-import { ContactSection } from "@/components/sections/ContactSection";
+import { getMasterPortfolioData } from "@/data/portfolioService";
+import { PrologueSection } from "@/components/chapters/PrologueSection";
+import { SchoolChapter } from "@/components/chapters/SchoolChapter";
+import { CollegeChapter } from "@/components/chapters/CollegeChapter";
+import { MediaChapter } from "@/components/chapters/MediaChapter";
+import { CommunicationChapter } from "@/components/chapters/CommunicationChapter";
+import { TeachingChapter } from "@/components/chapters/TeachingChapter";
+import { McaChapter } from "@/components/chapters/McaChapter";
+import { BusinessHrChapter } from "@/components/chapters/BusinessHrChapter";
+import { LawChapter } from "@/components/chapters/LawChapter";
+import { FutureChapter } from "@/components/chapters/FutureChapter";
+import { ContactSection } from "@/components/chapters/ContactSection";
 
 export default async function Home() {
-  const data = await getPortfolioData();
+  const data = await getMasterPortfolioData();
 
   return (
     <div className="flex flex-col w-full">
-      <HeroSection data={data} />
-      <AboutSection profile={data.profile} focusPillars={data.focusPillars} />
-      <SkillsSection skills={data.skills} />
-      <ProjectsSection projects={data.projects} />
-      <WriteupsSection writeups={data.writeups} />
-      <ExperienceSection experience={data.experience} credentials={data.credentials} />
-      <ContactSection profile={data.profile} socials={data.socials} />
+      <PrologueSection profile={data.profile} />
+      <SchoolChapter data={data.school} />
+      <CollegeChapter data={data.college} />
+      <MediaChapter data={data.media} />
+      <CommunicationChapter data={data.communication} />
+      <TeachingChapter data={data.teaching} />
+      <McaChapter data={data.mca} />
+      <BusinessHrChapter data={data.businessHr} />
+      <LawChapter data={data.law} />
+      <FutureChapter data={data.future} />
+      <ContactSection profile={data.profile} />
     </div>
   );
 }

@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "number": "04",
+    "slug": "communication",
+    "anchor": "#communication",
+    "title": "Communication & PD — The Voice",
+    "subtitle": "Stage presence, public speaking, debates, hosting, and interpersonal clarity.",
+    "years": "TODO: Add years for speaking & PD milestones",
+    "parallelTrack": "Parallel Voice & Presence Track",
+    "intro": "TODO: Add a one-sentence intro about your journey in communication, public speaking, and personality development.",
+    "takeaway": "TODO: Add what communication & PD taught you — active listening, structuring persuasion under pressure, and connecting across audiences.",
+    "skills": [
+      "TODO: Confirm Public Speaking",
+      "TODO: Confirm Storytelling",
+      "TODO: Confirm Hosting / MCing",
+      "TODO: Confirm Workshop Facilitation",
+      "TODO: Confirm Interpersonal Communication"
+    ],
+    "accent": "#a78bfa",
+    "accent2": "#818cf8",
+    "bgTint": "rgba(167, 139, 250, 0.06)"
+  },
+  "quotes": [
+    {
+      "id": "comm-quote-1",
+      "quote": "TODO: Add a verified personal quote, keynote line, or audience feedback with permission.",
+      "context": "TODO: Event / Workshop Context",
+      "isTodo": true
+    }
+  ],
+  "events": [
+    {
+      "id": "comm-event-speaking-todo",
+      "title": "TODO: Keynote / Debate / Presentation Title",
+      "date": "TODO: Date / Year",
+      "format": "Speaking",
+      "venue": "TODO: Venue / Institution",
+      "audienceSize": "TODO: Audience size (only if known)",
+      "description": "TODO: Add topic, context, and link to recording if available.",
+      "tags": ["Public Speaking", "TODO"],
+      "lens": ["teaching", "business", "legal"],
+      "isTodo": true
+    },
+    {
+      "id": "comm-event-mc-todo",
+      "title": "TODO: Event Hosting / MC / Personality Development Workshop",
+      "date": "TODO: Date / Year",
+      "format": "MC / Hosting",
+      "venue": "TODO: Venue / Event Name",
+      "description": "TODO: Describe hosting responsibilities, debates moderated, or PD workshops attended/delivered.",
+      "tags": ["Hosting", "Facilitation", "TODO"],
+      "lens": ["media", "business"],
+      "isTodo": true
+    }
+  ],
+  "audioClips": [
+    {
+      "id": "comm-audio-todo",
+      "title": "TODO: Sample Speech / Hosting Recording",
+      "date": "TODO: Year",
+      "description": "TODO: Add an audio recording under public/assets/ to enable live Web Audio reactive playback (user-initiated only).",
+      "transcript": "TODO: Add speech transcript.",
+      "isTodo": true
+    }
+  ]
+}
+

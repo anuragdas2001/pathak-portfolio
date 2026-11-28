@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "number": "06",
+    "slug": "mca",
+    "anchor": "#mca",
+    "title": "MCA — The Lab (Tech & Security)",
+    "subtitle": "Full-stack engineering depth paired with ethical OSINT, cryptography, and systems defense.",
+    "years": "TODO: Add MCA degree years (e.g., 2023 — 2025) & engineering career timeline",
+    "parallelTrack": "Engineering & Security Track",
+    "intro": "Bridging production full-stack SaaS architecture with ethical cybersecurity research — OSINT methodologies, cryptographic primitives, and resilient systems.",
+    "takeaway": "Security isn't an afterthought bolted onto an app; it comes from understanding every layer from database schema and auth tokens to OSINT exposure.",
+    "skills": [
+      "TypeScript / React / Next.js",
+      "Node.js / NestJS / Django",
+      "PostgreSQL / MongoDB / Prisma",
+      "OSINT Methodology (Ethical)",
+      "Cryptography Foundations",
+      "Docker / AWS / Cloudflare"
+    ],
+    "accent": "#00ff9c",
+    "accent2": "#00e5ff",
+    "bgTint": "rgba(0, 255, 156, 0.04)"
+  },
+  "ethicsStatement": "All OSINT and security artifacts showcased here reflect strictly ethical practice: authorized labs, CTFs, defensive research, and self-authored tools. No private personal data, real PII, or working exploit payloads are ever displayed.",
+  "focusAreas": [
+    {
+      "code": "SEC_01",
+      "title": "OSINT & Threat Reconnaissance (Ethical)",
+      "summary": "TODO: Add your specific OSINT methodologies, frameworks, or lab workflows (e.g. passive domain/DNS hygiene, metadata auditing, public-source correlation).",
+      "tags": ["OSINT", "DNS / Metadata", "Ethical Labs"]
+    },
+    {
+      "code": "SEC_02",
+      "title": "Applied Cryptography & Auth Boundaries",
+      "summary": "TODO: Add your MCA cryptography projects/coursework (symmetric/asymmetric ciphers, hashing, TLS, JWT/OAuth2 verification).",
+      "tags": ["Cryptography", "TLS / PKI", "AuthN / AuthZ"]
+    },
+    {
+      "code": "SEC_03",
+      "title": "Full-Stack & AI SaaS Architecture",
+      "summary": "Production experience shipping Next.js, NestJS, Django, PostgreSQL, and MongoDB platforms with RBAC and AI automation.",
+      "tags": ["Next.js", "NestJS", "PostgreSQL", "AI Workflows"]
+    }
+  ],
+  "items": [
+    {
+      "id": "mca-proj-salonmate",
+      "kind": "TOOL",
+      "title": "SalonMate — Salon Booking Marketplace",
+      "date": "Verified Project",
+      "description": "Location-based marketplace connecting users with salons and grooming professionals. Built searchable listings, booking flows, service management, and NextAuth role-based access control.",
+      "methodology": [
+        "Designed relational schema in PostgreSQL via Prisma ORM",
+        "Enforced role-based access control across client & provider routes via NextAuth",
+        "Integrated Django backend services with Next.js + TypeScript frontend"
+      ],
+      "tags": ["Next.js", "TypeScript", "Django", "PostgreSQL", "Prisma", "NextAuth"],
+      "lens": ["tech"],
+      "links": [
+        { "label": "GitHub Profile", "url": "https://github.com/anurag-das", "external": true }
+      ]
+    },
+    {
+      "id": "mca-proj-compound",
+      "kind": "TOOL",
+      "title": "Compound — Habit & Mental Health Tracker",
+      "date": "Verified Project",
+      "description": "Full-stack mental health and habit tracking platform featuring mood tracking, analytics dashboards, authentication, and scalable REST APIs.",
+      "methodology": [
+        "Built modular NestJS REST APIs backed by MongoDB & Prisma",
+        "Structured long-term activity telemetry with React Hook Form & Recoil",
+        "Focused on clean API boundaries and responsive telemetry charts"
+      ],
+      "tags": ["Next.js", "NestJS", "TypeScript", "MongoDB", "Prisma"],
+      "lens": ["tech"],
+      "links": [
+        { "label": "GitHub Profile", "url": "https://github.com/anurag-das", "external": true }
+      ]
+    },
+    {
+      "id": "mca-osint-todo",
+      "kind": "RESEARCH",
+      "title": "TODO: Ethical OSINT Lab / Investigation Writeup",
+      "date": "TODO: Year",
+      "description": "TODO: Add your real MCA OSINT tool, CTF challenge, or anonymized lab methodology (zero real PII).",
+      "methodology": [
+        "TODO: Step 1 — Scope & ethical authorization check",
+        "TODO: Step 2 — Passive public telemetry & correlation",
+        "TODO: Step 3 — Defensive remediation takeaway"
+      ],
+      "tags": ["OSINT", "Methodology", "TODO"],
+      "lens": ["tech", "legal"],
+      "isTodo": true
+    },
+    {
+      "id": "mca-crypto-todo",
+      "kind": "WRITEUP",
+      "title": "TODO: Cryptography Implementation / CTF Writeup",
+      "date": "TODO: Year",
+      "isCrypto": true,
+      "cipherPreview": "0x7F :: AES-GCM / RSA-OAEP / SHA-256",
+      "description": "TODO: Add your real MCA cryptography project, cipher analysis, or CTF writeup.",
+      "methodology": [
+        "TODO: Problem statement & cryptographic primitive",
+        "TODO: Threat model or weakness analyzed in lab",
+        "TODO: Secure implementation takeaway"
+      ],
+      "tags": ["Cryptography", "CTF", "TODO"],
+      "lens": ["tech"],
+      "isTodo": true
+    }
+  ],
+  "engineeringExperience": [
+    {
+      "period": "June 2026 — Present",
+      "role": "Full Stack & AI Application Engineer",
+      "organization": "CrystalStone Properties LLP",
+      "url": "https://crystalstone.in",
+      "summary": "Developing an AI-enabled SaaS platform for real estate collaboration, investor onboarding, campaign management, contracts, and buyer workflows.",
+      "highlights": [
+        "Designing scalable full-stack architecture using Next.js, NestJS, and API-driven workflows",
+        "Building AI automation features that streamline operational and sales pipelines",
+        "Architecting real-time investor telemetry and campaign monitoring"
+      ],
+      "stack": ["Next.js", "NestJS", "TypeScript", "AI Workflows"]
+    },
+    {
+      "period": "Feb 2026 — May 2026",
+      "role": "Software Development Engineer (Full Stack)",
+      "organization": "Enoylity Media Creations LLC",
+      "url": "https://www.enoylitystudio.com/",
+      "summary": "Built Collabglam (brand–creator collaboration SaaS) and an internal Studio KPI Tracker for creative teams (script writers, videographers, editors).",
+      "highlights": [
+        "Engineered frontend systems and API integrations using Next.js, TypeScript, Node.js, and MongoDB",
+        "Built internal KPI tracking across creative production workflows",
+        "Revamped parent company landing page for performance and lead generation"
+      ],
+      "stack": ["Next.js", "TypeScript", "Node.js", "MongoDB"]
+    },
+    {
+      "period": "Previous (Verify dates: TODO)",
+      "role": "Full Stack Engineer",
+      "organization": "Shubpy Solutions Pvt. Ltd.",
+      "url": "https://shubpy.com",
+      "summary": "Engineered QuidAI (AI recruiting), Vryno Bookings (multi-calendar scheduling), and Vryno HRMS.",
+      "highlights": [
+        "Built QuidAI reducing recruiter shortlisting time by 35%",
+        "Integrated Google, Microsoft, and Zoom calendars in Vryno Bookings, cutting manual scheduling by 60%",
+        "Engineered Vryno HRMS performance improvements, boosting HR efficiency by 45% and cutting load times by 30%"
+      ],
+      "stack": ["Next.js", "TypeScript", "Redux Toolkit", "Docker", "HRMS / Calendar APIs"]
+    }
+  ],
+  "certificationsCount": 20,
+  "certificatesApiNote": "20 verified certificate paths exist in the legacy /api/certificates Vercel Blob index (TODO: add certificate titles and confirm public display)."
+}
+

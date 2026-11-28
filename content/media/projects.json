@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "number": "03",
+    "slug": "media",
+    "anchor": "#media",
+    "title": "Media & Creative — The Studio",
+    "subtitle": "Visual storytelling across film timelines, soundscapes, retouching, and narrative writing.",
+    "years": "TODO: Add active media years (parallel track)",
+    "parallelTrack": "Parallel Creative Track",
+    "intro": "TODO: Add a one-sentence intro describing your creative media work (film, editing, sound design, photography, and writing).",
+    "takeaway": "TODO: Add what media production taught you — pacing, emotion, clarity, and working seamlessly with creative teams (also reflected in building KPI tools for Enoylity Media Creations).",
+    "skills": [
+      "Video Editing (TODO: confirm)",
+      "Adobe Premiere Pro (TODO: confirm)",
+      "Cinematography & Filmmaking (TODO: confirm)",
+      "Sound Design & Audio Manipulation (TODO: confirm)",
+      "Adobe Photoshop & Retouching (TODO: confirm)",
+      "Content Writing (TODO: confirm)"
+    ],
+    "accent": "#fb923c",
+    "accent2": "#ec4899",
+    "bgTint": "rgba(251, 146, 60, 0.06)"
+  },
+  "showreel": {
+    "title": "TODO: Master Showreel (Confirm Rights & File)",
+    "description": "TODO: Provide your self-hosted showreel MP4/WebM (or privacy-friendly embed URL) + poster image + transcript/captions. Autoplay with sound is disabled by design.",
+    "duration": "TODO: Runtime",
+    "transcript": "TODO: Add showreel transcript or dialogue/narration notes.",
+    "isTodo": true
+  },
+  "tools": [
+    {
+      "name": "Adobe Premiere Pro",
+      "category": "NLE / Video",
+      "level": "TODO: Confirm level (Beginner / Intermediate / Advanced)",
+      "isTodo": true
+    },
+    {
+      "name": "Adobe Photoshop",
+      "category": "Photo / Retouch",
+      "level": "TODO: Confirm level",
+      "isTodo": true
+    },
+    {
+      "name": "Audio & Sound Design Tools",
+      "category": "Sound / DAW",
+      "level": "TODO: Confirm DAW (Audition / DaVinci Fairlight / Audacity / Reaper)",
+      "isTodo": true
+    },
+    {
+      "name": "Content Writing & Scripting",
+      "category": "Editorial",
+      "level": "TODO: Confirm formats & level",
+      "isTodo": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "media-film-todo",
+      "track": "film",
+      "title": "TODO: Featured Short Film / Video Edit",
+      "date": "TODO: Year",
+      "role": "TODO: Editor / Filmmaker / Colorist",
+      "tools": ["Adobe Premiere Pro (TODO: confirm)"],
+      "runtime": "TODO: 00:00",
+      "description": "TODO: Add film/video project title, concept, your exact role, and self-hosted video or rights-cleared embed.",
+      "tags": ["Film", "Editing", "TODO"],
+      "lens": ["media"],
+      "credits": "TODO: Add crew/music credits & rights verification",
+      "media": {
+        "type": "video",
+        "transcript": "TODO: Add captions/transcript for accessibility.",
+        "isPlaceholder": true
+      },
+      "isTodo": true
+    },
+    {
+      "id": "media-sound-todo",
+      "track": "sound",
+      "title": "TODO: Sound Design & Audio Manipulation Piece",
+      "date": "TODO: Year",
+      "role": "Sound Designer",
+      "tools": ["TODO: Confirm DAW / Audio tools"],
+      "runtime": "TODO: 00:00",
+      "audioTechnique": "TODO: Describe technique (e.g., foley layering, EQ shaping, noise reduction, spatial panning).",
+      "description": "TODO: Add your rights-cleared audio file path under public/assets/ and speech transcript if applicable.",
+      "tags": ["Sound Design", "Mixing", "TODO"],
+      "lens": ["media"],
+      "credits": "TODO: Confirm original audio / license",
+      "media": {
+        "type": "audio",
+        "transcript": "TODO: Add transcript or sound cue breakdown.",
+        "isPlaceholder": true
+      },
+      "isTodo": true
+    },
+    {
+      "id": "media-photo-todo",
+      "track": "photo",
+      "title": "TODO: Photoshop Retouching & Color Grade Comparison",
+      "date": "TODO: Year",
+      "role": "Photo Editor",
+      "tools": ["Adobe Photoshop (TODO: confirm)"],
+      "beforeLabel": "RAW / Original (TODO)",
+      "afterLabel": "Graded / Retouched (TODO)",
+      "description": "TODO: Add your own before/after image pair under public/assets/ to unlock the live interactive before/after comparison slider.",
+      "tags": ["Photoshop", "Color Grading", "TODO"],
+      "lens": ["media"],
+      "credits": "TODO: Confirm photo ownership/copyright",
+      "isTodo": true
+    },
+    {
+      "id": "media-writing-todo",
+      "track": "writing",
+      "title": "TODO: Featured Script / Essay / Content Piece",
+      "date": "TODO: Year",
+      "role": "Writer",
+      "tools": ["Long-form Writing", "Storyboarding"],
+      "medium": "TODO: Medium / Publication",
+      "excerpt": "TODO: Add a brief original excerpt (respecting copyright) and link to the published piece.",
+      "description": "TODO: Describe your editorial/content writing work.",
+      "tags": ["Writing", "Storytelling", "TODO"],
+      "lens": ["media", "teaching"],
+      "isTodo": true
+    }
+  ]
+}
+

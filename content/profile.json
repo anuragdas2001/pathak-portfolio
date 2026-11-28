@@ -1,0 +1,87 @@
+{
+  "name": "Anurag Das",
+  "handle": "anurag-das",
+  "location": "Kolkata, West Bengal, India",
+  "timezone": "IST (UTC+05:30)",
+  "email": "anuragdas12921@gmail.com",
+  "resumePath": null,
+  "headlineOptions": [
+    "Engineer, Storyteller, Educator & Law Student — One Multi-Disciplinary Journey.",
+    "Building Software, Crafting Media, Mentoring Builders & Studying Law.",
+    "From Classrooms and Film Timelines to Security Labs and Courtrooms."
+  ],
+  "selectedHeadlineIndex": 0,
+  "oneLineStory": "TODO: Confirm your preferred one-line story & headline option above. Currently blending full-stack software engineering, teaching, media craft, business operations, security (MCA), and legal studies (LLB).",
+  "tldrRoles": [
+    {
+      "label": "Creator & Media",
+      "chapterSlug": "media",
+      "anchor": "#media",
+      "lens": "media"
+    },
+    {
+      "label": "Technologist (MCA)",
+      "chapterSlug": "mca",
+      "anchor": "#mca",
+      "lens": "tech"
+    },
+    {
+      "label": "Educator",
+      "chapterSlug": "teaching",
+      "anchor": "#teaching",
+      "lens": "teaching"
+    },
+    {
+      "label": "BDM & HR",
+      "chapterSlug": "business-hr",
+      "anchor": "#business-hr",
+      "lens": "business"
+    },
+    {
+      "label": "Law Student (LLB)",
+      "chapterSlug": "law",
+      "anchor": "#law",
+      "lens": "legal"
+    }
+  ],
+  "socials": [
+    {
+      "name": "GitHub",
+      "handle": "@anurag-das",
+      "url": "https://github.com/anurag-das"
+    },
+    {
+      "name": "LinkedIn",
+      "handle": "/in/anurag-das-developer",
+      "url": "https://linkedin.com/in/anurag-das-developer"
+    },
+    {
+      "name": "X",
+      "handle": "@anuragdas",
+      "url": "https://twitter.com/anuragdas"
+    },
+    {
+      "name": "Email",
+      "handle": "anuragdas12921@gmail.com",
+      "url": "mailto:anuragdas12921@gmail.com"
+    }
+  ],
+  "spineTracks": [
+    {
+      "label": "Foundations & Formal Academics",
+      "span": "School → College → MCA → LLB",
+      "chapters": ["school", "college", "mca", "law"]
+    },
+    {
+      "label": "Creative, Voice & Pedagogy (Parallel)",
+      "span": "Continuous across chapters",
+      "chapters": ["media", "communication", "teaching"]
+    },
+    {
+      "label": "Industry, Operations & Vision",
+      "span": "Engineering + BDM/HR → Horizon",
+      "chapters": ["mca", "business-hr", "future"]
+    }
+  ]
+}
+

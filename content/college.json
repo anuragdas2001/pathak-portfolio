@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "number": "02",
+    "slug": "college",
+    "anchor": "#college",
+    "title": "College — Growth",
+    "subtitle": "Expanding from classrooms to communities, fests, competitions, and early engineering.",
+    "years": "TODO: Add real college years (e.g., 2019 — 2022)",
+    "parallelTrack": "Undergraduate Track",
+    "intro": "TODO: Add your undergraduate degree, college/university name, and a one-sentence intro to your college years.",
+    "takeaway": "TODO: Add your college takeaway — how organising events, coding competitively, and collaborating shaped your confidence.",
+    "skills": [
+      "Competitive Programming",
+      "C++ / JavaScript / Python",
+      "TODO: Add college club/fest leadership skills"
+    ],
+    "accent": "#14b8a6",
+    "accent2": "#38bdf8",
+    "bgTint": "rgba(20, 184, 166, 0.06)"
+  },
+  "counters": [
+    {
+      "label": "Events Organised",
+      "value": "TODO",
+      "detail": "Add verified count of college events/fests",
+      "isTodo": true
+    },
+    {
+      "label": "Awards & Ranks",
+      "value": "4+",
+      "detail": "Verified CP ranks carried over (Codeforces, CodeChef, LeetCode)"
+    },
+    {
+      "label": "Clubs & Roles",
+      "value": "TODO",
+      "detail": "Add verified societies or committees",
+      "isTodo": true
+    },
+    {
+      "label": "Internships",
+      "value": "TODO",
+      "detail": "Add college-era internships if any",
+      "isTodo": true
+    }
+  ],
+  "items": [
+    {
+      "id": "college-degree-todo",
+      "title": "TODO: Undergraduate Degree & Institution",
+      "date": "TODO: Years",
+      "category": "Academics",
+      "description": "TODO: Add your bachelor's degree (e.g. BCA / B.Sc / B.Tech), university name, and highlights.",
+      "tags": ["Degree", "TODO"],
+      "lens": ["tech"],
+      "isTodo": true
+    },
+    {
+      "id": "college-fests-todo",
+      "title": "TODO: Fests, Clubs & Committees",
+      "date": "TODO: Years",
+      "category": "Events & Fests",
+      "description": "TODO: Add cultural/tech fests organised, clubs led, or student committee responsibilities.",
+      "tags": ["Events", "Leadership", "TODO"],
+      "lens": ["business", "media"],
+      "isTodo": true
+    },
+    {
+      "id": "college-internship-todo",
+      "title": "TODO: Early Internships & Hackathons",
+      "date": "TODO: Year",
+      "category": "Internships",
+      "description": "TODO: Add verified college internships, hackathon placements, or campus awards.",
+      "tags": ["Internship", "Hackathon", "TODO"],
+      "lens": ["tech", "business"],
+      "isTodo": true
+    }
+  ],
+  "competitiveProgramming": [
+    {
+      "platform": "Codeforces",
+      "badge": "Pupil • 1283",
+      "rank": "Global Rank 1558",
+      "topPercentage": "Top 9%",
+      "details": "Codeforces Round #863 (17K+ participants)"
+    },
+    {
+      "platform": "CodeChef",
+      "badge": "2★ Rating",
+      "rank": "Global Rank 115",
+      "topPercentage": "Top 0.6%",
+      "details": "CodeChef Starter 83 (17K+ participants)"
+    },
+    {
+      "platform": "CodeChef",
+      "badge": "2★ Rating",
+      "rank": "Global Rank 217",
+      "topPercentage": "Top 1.5%",
+      "details": "CodeChef Starter 84 (14K+ participants)"
+    },
+    {
+      "platform": "LeetCode",
+      "badge": "Top 22%",
+      "rank": "Global Rank 800",
+      "topPercentage": "Top 3.3%",
+      "details": "Weekly Contest 306 (24K+ participants)"
+    }
+  ]
+}
+
