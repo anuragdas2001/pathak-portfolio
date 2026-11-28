@@ -13,6 +13,35 @@ export type ChapterSlug =
   | "future"
   | "contact";
 
+export type MovementName = "Roots" | "Craft" | "Depth" | "Horizon";
+
+export interface SceneBeat {
+  number: "01." | "02." | "03." | "04.";
+  caption: string;
+  visualTitle: string;
+  visualDetail: string;
+  isTodo?: boolean;
+}
+
+export interface SceneLayer {
+  depth: "background" | "midground" | "subject" | "foreground" | "grain";
+  label: string;
+  speed: number;
+}
+
+export interface ChapterScene {
+  movement: MovementName;
+  metaLabel: string;
+  headlineUpright: string;
+  headlineItalic: string;
+  beats: SceneBeat[];
+  pullQuote: string;
+  evidenceLabel: string;
+  evidenceHref: string;
+  bridgeLine?: string;
+  layers: SceneLayer[];
+}
+
 export interface ContentLink {
   label: string;
   url: string;
@@ -67,6 +96,7 @@ export interface ProfileData {
   timezone: string;
   email: string;
   resumePath: string | null;
+  cutoutPortraitPath: string | null;
   headlineOptions: string[];
   selectedHeadlineIndex: number;
   oneLineStory: string;
@@ -90,11 +120,13 @@ export interface ProfileData {
 
 export interface SchoolChapterData {
   meta: ChapterMeta;
+  scene: ChapterScene;
   items: JourneyItem[];
 }
 
 export interface CollegeChapterData {
   meta: ChapterMeta;
+  scene: ChapterScene;
   counters: Array<{
     label: string;
     value: string;
@@ -127,6 +159,7 @@ export interface MediaProjectItem extends JourneyItem {
 
 export interface MediaChapterData {
   meta: ChapterMeta;
+  scene: ChapterScene;
   showreel: {
     title: string;
     description: string;
@@ -154,6 +187,7 @@ export interface SpeakingEventItem extends JourneyItem {
 
 export interface CommunicationChapterData {
   meta: ChapterMeta;
+  scene: ChapterScene;
   quotes: Array<{
     id: string;
     quote: string;
@@ -178,10 +212,12 @@ export interface LessonCardItem extends JourneyItem {
   objective: string;
   method: string;
   outcome: string;
+  downloadUrl?: string;
 }
 
 export interface TeachingChapterData {
   meta: ChapterMeta;
+  scene: ChapterScene;
   philosophy: string;
   mentoringHighlights: Array<{
     role: string;
@@ -211,6 +247,7 @@ export interface McaItem extends JourneyItem {
 
 export interface McaChapterData {
   meta: ChapterMeta;
+  scene: ChapterScene;
   ethicsStatement: string;
   focusAreas: Array<{
     code: string;
@@ -242,6 +279,7 @@ export interface CaseStudyItem extends JourneyItem {
 
 export interface BusinessHrChapterData {
   meta: ChapterMeta;
+  scene: ChapterScene;
   pillars: Array<{
     title: "Business Development" | "Human Resources";
     summary: string;
@@ -257,6 +295,7 @@ export interface BusinessHrChapterData {
 
 export interface LawChapterData {
   meta: ChapterMeta;
+  scene: ChapterScene;
   currentStatus: string;
   legalInterests: string[];
   techLawBridge: {
@@ -280,6 +319,7 @@ export interface FutureGoalHorizon {
 
 export interface FutureChapterData {
   meta: ChapterMeta;
+  scene: ChapterScene;
   horizons: FutureGoalHorizon[];
   closingStatement: string;
 }

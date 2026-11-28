@@ -6,7 +6,7 @@
     "title": "MCA — The Lab (Tech & Security)",
     "subtitle": "Full-stack engineering depth paired with ethical OSINT, cryptography, and systems defense.",
     "years": "TODO: Add MCA degree years (e.g., 2023 — 2025) & engineering career timeline",
-    "parallelTrack": "Engineering & Security Track",
+    "parallelTrack": "Movement III · Depth",
     "intro": "Bridging production full-stack SaaS architecture with ethical cybersecurity research — OSINT methodologies, cryptographic primitives, and resilient systems.",
     "takeaway": "Security isn't an afterthought bolted onto an app; it comes from understanding every layer from database schema and auth tokens to OSINT exposure.",
     "skills": [
@@ -20,6 +20,45 @@
     "accent": "#00ff9c",
     "accent2": "#00e5ff",
     "bgTint": "rgba(0, 255, 156, 0.04)"
+  },
+  "scene": {
+    "movement": "Depth",
+    "metaLabel": "TODO: MCA Years · Production SaaS & Security Lab",
+    "headlineUpright": "Inside",
+    "headlineItalic": "The Lab_",
+    "beats": [
+      {
+        "number": "01.",
+        "caption": "Shipping full-stack & AI SaaS platforms across CrystalStone, Enoylity Media, and Shubpy Solutions.",
+        "visualTitle": "Production SaaS Systems",
+        "visualDetail": "Next.js, NestJS, Django, PostgreSQL, MongoDB, and AI workflow automation."
+      },
+      {
+        "number": "02.",
+        "caption": "TODO: Beat 2 — Ethical OSINT methodologies, passive DNS/metadata audits, and authorized labs.",
+        "visualTitle": "Ethical OSINT Recon",
+        "visualDetail": "TODO: Add anonymized OSINT lab writeups or self-authored tools.",
+        "isTodo": true
+      },
+      {
+        "number": "03.",
+        "caption": "TODO: Beat 3 — Applied cryptography, JWT/OAuth2 auth boundaries, and CTF problem-solving.",
+        "visualTitle": "Cryptography & AuthN/Z",
+        "visualDetail": "TODO: Add MCA cryptography coursework, cipher analysis, or CTF notes.",
+        "isTodo": true
+      }
+    ],
+    "pullQuote": "Security begins with architecture: clean boundaries, verified identities, and disciplined threat modeling.",
+    "evidenceLabel": "Terminal, Labs & Engineering",
+    "evidenceHref": "#mca-evidence",
+    "bridgeLine": "Building real products naturally expanded into business development, hiring workflows, and operations.",
+    "layers": [
+      { "depth": "background", "label": "Cyber grid & scanlines", "speed": 0.2 },
+      { "depth": "midground", "label": "Dual-speed cipher / binary streams", "speed": 0.5 },
+      { "depth": "subject", "label": "Terminal & OSINT lab showcase", "speed": 1.0 },
+      { "depth": "foreground", "label": "Wireframe node network (SVG)", "speed": 1.3 },
+      { "depth": "grain", "label": "CRT subtle scanline filter", "speed": 0.1 }
+    ]
   },
   "ethicsStatement": "All OSINT and security artifacts showcased here reflect strictly ethical practice: authorized labs, CTFs, defensive research, and self-authored tools. No private personal data, real PII, or working exploit payloads are ever displayed.",
   "focusAreas": [
@@ -138,8 +177,8 @@
       "stack": ["Next.js", "TypeScript", "Node.js", "MongoDB"]
     },
     {
-      "period": "Previous (Verify dates: TODO)",
-      "role": "Full Stack Engineer",
+      "period": "Nov 2024 — Oct 2025",
+      "role": "Frontend Developer (Intern → Junior Developer)",
       "organization": "Shubpy Solutions Pvt. Ltd.",
       "url": "https://shubpy.com",
       "summary": "Engineered QuidAI (AI recruiting), Vryno Bookings (multi-calendar scheduling), and Vryno HRMS.",
@@ -154,4 +193,3 @@
   "certificationsCount": 20,
   "certificatesApiNote": "20 verified certificate paths exist in the legacy /api/certificates Vercel Blob index (TODO: add certificate titles and confirm public display)."
 }
-

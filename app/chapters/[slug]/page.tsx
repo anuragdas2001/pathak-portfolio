@@ -50,10 +50,10 @@ export default async function ChapterSubPage({ params }: ChapterPageProps) {
 
   return (
     <div className="w-full">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-8 flex flex-wrap items-center justify-between gap-3">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 pt-8 flex flex-wrap items-center justify-between gap-3">
         <Link
           href={`/#${resolved.chapter.meta.slug}`}
-          className="journey-btn-secondary inline-flex items-center gap-2 px-4 min-h-[44px] font-mono text-xs"
+          className="journey-btn-ghost inline-flex items-center gap-2 px-4 min-h-[44px] font-mono text-xs"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Full Journey</span>
@@ -63,7 +63,7 @@ export default async function ChapterSubPage({ params }: ChapterPageProps) {
           {prev && prev.hasSubPage && (
             <Link
               href={`/chapters/${prev.slug}`}
-              className="journey-btn-secondary inline-flex items-center gap-1.5 px-3.5 min-h-[44px] font-mono text-xs"
+              className="journey-btn-ghost inline-flex items-center gap-1.5 px-3.5 min-h-[44px] font-mono text-xs"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{prev.shortLabel}</span>
@@ -111,4 +111,3 @@ export default async function ChapterSubPage({ params }: ChapterPageProps) {
     </div>
   );
 }
-

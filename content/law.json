@@ -6,7 +6,7 @@
     "title": "LLB — The Law",
     "subtitle": "Legal reasoning, constitutional foundations, and the governance of technology.",
     "years": "TODO: Add LLB years & current year/semester",
-    "parallelTrack": "Legal Studies Track",
+    "parallelTrack": "Movement III · Depth (Legal)",
     "intro": "Pursuing an LLB to pair technical engineering fluency with rigorous legal reasoning, statutory analysis, and ethical governance.",
     "takeaway": "TODO: Add what legal study is sharpening for you — precision in language, structured argumentation, and understanding rights and accountability.",
     "skills": [
@@ -18,6 +18,46 @@
     "accent": "#fda4af",
     "accent2": "#f5f0e6",
     "bgTint": "rgba(136, 19, 55, 0.14)"
+  },
+  "scene": {
+    "movement": "Depth",
+    "metaLabel": "TODO: LLB Year / Semester · Law College",
+    "headlineUpright": "Studying",
+    "headlineItalic": "The Law_",
+    "beats": [
+      {
+        "number": "01.",
+        "caption": "TODO: Beat 1 — Stepping into legal studies (LLB candidate) and statutory reasoning.",
+        "visualTitle": "LLB Foundation",
+        "visualDetail": "TODO: Add law school, current year/semester, and core subjects.",
+        "isTodo": true
+      },
+      {
+        "number": "02.",
+        "caption": "TODO: Beat 2 — Moot courts, legal writing, research papers, or internships.",
+        "visualTitle": "Moots & Case Notes",
+        "visualDetail": "TODO: Add verified moot court memorials or legal writing.",
+        "isTodo": true
+      },
+      {
+        "number": "03.",
+        "caption": "TODO: Beat 3 — Exploring where law meets technology (cyber law, IP, privacy, AI governance).",
+        "visualTitle": "Law × Technology Bridge",
+        "visualDetail": "TODO: Confirm whether tech-law intersection reflects your real direction.",
+        "isTodo": true
+      }
+    ],
+    "pullQuote": "TODO: Add a personal reflection on what studying law adds to your perspective.",
+    "evidenceLabel": "Case Notes & Tech-Law Bridge",
+    "evidenceHref": "#law-evidence",
+    "bridgeLine": "All eight chapters now converge on what comes next.",
+    "layers": [
+      { "depth": "background", "label": "Deep burgundy parchment tint", "speed": 0.2 },
+      { "depth": "midground", "label": "Restrained architectural columns (SVG)", "speed": 0.45 },
+      { "depth": "subject", "label": "Formal case-note stage", "speed": 1.0 },
+      { "depth": "foreground", "label": "Ink-line scales of justice", "speed": 1.15 },
+      { "depth": "grain", "label": "Fine paper texture", "speed": 0.1 }
+    ]
   },
   "currentStatus": "LLB Candidate / Law Student (TODO: add current year, semester, and university/law college name).",
   "legalInterests": [
@@ -57,4 +97,3 @@
   ],
   "disclaimer": "Content is for portfolio purposes and is not legal advice."
 }
-

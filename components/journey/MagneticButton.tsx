@@ -9,8 +9,9 @@ interface MagneticButtonProps {
   className?: string;
   href?: string;
   onClick?: (e: React.MouseEvent<HTMLElement>) => void;
-  ariaLabel?: string;
   download?: boolean;
+  ariaLabel?: string;
+  style?: React.CSSProperties;
 }
 
 export function MagneticButton({
@@ -18,49 +19,57 @@ export function MagneticButton({
   className = "",
   href,
   onClick,
-  ariaLabel,
   download,
+  ariaLabel,
+  style,
 }: MagneticButtonProps) {
   const { reducedMotion, skipAnimations } = useJourney();
   const ref = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
+  const disabled = reducedMotion || skipAnimations;
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reducedMotion || skipAnimations || !ref.current) return;
+    if (disabled || !ref.current) return;
+    if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) return;
     const rect = ref.current.getBoundingClientRect();
-    const dx = e.clientX - (rect.left + rect.width / 2);
-    const dy = e.clientY - (rect.top + rect.height / 2);
-    setOffset({ x: dx * 0.16, y: dy * 0.16 });
+    setOffset({
+      x: (e.clientX - (rect.left + rect.width / 2)) * 0.2,
+      y: (e.clientY - (rect.top + rect.height / 2)) * 0.2,
+    });
   };
-
-  const reset = () => setOffset({ x: 0, y: 0 });
-
-  const content = href ? (
-    <a
-      href={href}
-      onClick={onClick}
-      aria-label={ariaLabel}
-      download={download}
-      className={className}
-    >
-      {children}
-    </a>
-  ) : (
-    <button type="button" onClick={onClick} aria-label={ariaLabel} className={className}>
-      {children}
-    </button>
-  );
 
   return (
     <motion.div
       ref={ref}
       onMouseMove={handleMouseMove}
-      onMouseLeave={reset}
-      animate={reducedMotion || skipAnimations ? { x: 0, y: 0 } : offset}
-      transition={{ type: "spring", stiffness: 320, damping: 20, mass: 0.4 }}
-      className="inline-flex"
+      onMouseLeave={() => setOffset({ x: 0, y: 0 })}
+      animate={disabled ? { x: 0, y: 0 } : offset}
+      transition={{ type: "spring", stiffness: 260, damping: 20, mass: 0.5 }}
+      className="inline-block"
     >
-      {content}
+      {href ? (
+        <a
+          href={href}
+          onClick={onClick}
+          download={download}
+          aria-label={ariaLabel}
+          style={style}
+          className={className}
+        >
+          {children}
+        </a>
+      ) : (
+        <button
+          type="button"
+          onClick={onClick}
+          aria-label={ariaLabel}
+          style={style}
+          className={className}
+        >
+          {children}
+        </button>
+      )}
     </motion.div>
   );
 }

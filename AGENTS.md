@@ -34,6 +34,81 @@ Do not switch frameworks or rewrite routing on an existing project without askin
 
 ---
 
+## Parallax storytelling direction (reference: https://snapa.sites.uprock.pro/)
+
+The look and feel to aim for is a **scroll-driven, parallax, story-first experience** like the reference site, but with **me and my life as the story** instead of a product. The site should feel like watching a short film about me as you scroll: scenes with depth, big editorial type, and pinned moments that reveal one beat at a time.
+
+### What the reference does (patterns to learn from)
+- **Letter-by-letter preloader**: the brand name animates in one letter at a time, then the page reveals. (Mine: my name or initials.)
+- **Hero with one hero visual** at the center, a bold statement headline, and one supporting line.
+- **Pinned scroll sequences**: a section stays fixed while a series of visuals swap in sync with a numbered list (`01.`, `02.`, `03.`, `04.`) of beats.
+- **Oversized editorial typography**: giant headings that mix upright and italic words with a trailing underscore accent (e.g. `Choose_`), plus big stat-style blocks.
+- **Small meta labels** that anchor a moment in time and place (e.g. a month/year + location tag with a small circle icon).
+- **Swatch-style selector**: pick a named variant and the visual changes. (Mine: the "Choose your lens" selector below.)
+- **Device mockup with numbered screens** synced to explanatory text.
+- **Minimal sticky menu** with anchor links, and a quiet credits footer.
+
+### Inspiration, not imitation
+- **Do not reuse** the reference's text, images, logo, name, layout code, or brand assets. Original art direction, original layout, my own content.
+- Leave out its commerce parts (order form, prices, product variants). This is a personal story, not a store.
+- I could only read the reference's text and structure, not its animation code. If you can open the live site in a browser, study the motion there; otherwise rely on this spec and propose motion that matches the patterns above.
+
+### Parallax system
+- **Layered depth**: build each chapter scene from **3–5 layers** (background, midground, subject, foreground, grain/particles) that move at different scroll speeds (for example 0.2×, 0.5×, 1×, 1.3×). Implement with GSAP ScrollTrigger `scrub` on `y` / `yPercent` for DOM layers, and with scroll-progress-driven camera or layer z-depth in the Three.js canvas.
+- **Mouse parallax** (desktop only): subtle ±10–20 px layer shift driven by Framer Motion springs. Off on touch devices and under reduced motion.
+- **Pinned scenes**: use ScrollTrigger `pin` for about 2–4 viewport heights per chapter, with beats advancing along a scrubbed timeline. **One beat = one short caption + one visual change.**
+- **Chapter transitions**: cross-fade the chapter palette and use a mask wipe, zoom-through, or depth-fade between scenes. No hard cuts.
+- **Text**: big headlines reveal line by line or word by word with a masked split-text animation, moving at a slightly different speed from the images so the text has its own depth.
+- **Only animate `transform` and `opacity`**. Use `will-change` sparingly, serve right-sized WebP/AVIF images, and use `gsap.matchMedia()` to simplify on mobile (fewer layers, no mouse parallax).
+- **Reduced motion**: layers stay static and each scene becomes a simple stacked layout with the same content.
+
+### Layer art and assets
+- Layers must be **original or properly licensed**: my own photos and footage, illustrations I create, shapes, gradients, textures, and 3D. No stock people, no copyrighted characters or logos, and no images of real people without consent.
+- Ask me for: a **cutout portrait** (PNG/WebP with transparent background), a few photos per chapter, and any objects or props that represent each chapter. Until I supply them, build with clearly marked placeholders (abstract shapes, gradients, simple SVG icons).
+
+### Story structure (written in my voice)
+The site reads like a film in four movements, which map onto the chapters below:
+1. **Roots**: School, College
+2. **Craft**: Media & Creative, Communication & PD, Teaching
+3. **Depth**: MCA, BDM & HR, LLB
+4. **Horizon**: Future Goals, Contact
+
+Every chapter is a **scene** with this template:
+1. **Meta label**: years and place, only if I confirm them (e.g. `2019 — 2021 · City`).
+2. **Big headline**: one short first-person line.
+3. **2–4 numbered beats** (`01.`–`04.`): each is one real moment, achievement, or lesson with a visual.
+4. **Pull quote or "what it taught me"** line.
+5. **Evidence link** to projects, media, or certificates.
+6. Optional **bridge line** to the next chapter, only when it is true.
+
+Narrative rules:
+- **First person, short sentences, warm and confident.** No clichés, no exaggeration, no filler.
+- **Never invent anecdotes, emotions, or turning points.** Headlines and beats must come from my real answers. Any example lines in this file or in drafts are format examples only and must not ship.
+- **Interview me chapter by chapter before writing**: ask 3–5 short questions each (what happened, what changed, a moment I'm proud of, what I learned, what I'd tell my younger self). Draft from my answers and let me edit.
+- Store scenes in the content files, with each chapter JSON holding a `scene` object: `{ metaLabel, headline, beats[], pullQuote, layers[] }`.
+
+### Hero (replaces the reference's product shot)
+- Center the hero on a **layered portrait**: my cutout in the middle layer, with small chapter-symbol objects (e.g. clapperboard, microphone, laptop, gavel, book) floating at different depths as parallax layers. Propose this and let me choose; if I have no portrait yet, use a typography-led hero with abstract layers.
+- Letter-by-letter name preloader (short, skippable), then a bold statement headline with split-text reveal.
+- **"Choose your lens" selector** (Tech / Media / Business / Legal / Teaching), styled like the reference's swatch selector: choosing a lens shifts the hero scene's color and objects and highlights the matching chapters (this is the same filter described in the Prologue spec).
+- A sticky minimal menu with chapter anchors, plus a quiet credits footer.
+
+### Parallax layer ideas per chapter (propose, build, and let me pick)
+
+| Chapter | Layers (back to front) |
+|---|---|
+| School | Soft gradient sky, floating books and pencils, paper texture, polaroid photos sliding up |
+| College | Campus skyline silhouettes at 2–3 depths, drifting ID-badge cards, light bokeh |
+| Media | Film-strip tracks scrolling in opposite directions, lens flare, grain, thumbnail clips in front |
+| Communication | Stage spotlight beams, microphone silhouette, sound-wave rings that expand with scroll |
+| Teaching | Chalkboard background, diagram doodles that draw themselves, notebooks drifting in |
+| MCA | Terminal grid, cipher/binary rain at different speeds, wireframe globe or network nodes |
+| BDM & HR | Skyline and rising graph lines, people-nodes that connect into a network |
+| LLB | Columns passing at different depths, ink-line scales, parchment texture |
+| Future | Sunrise horizon, stars, a path converging to the horizon, earlier chapters' objects drifting away |
+
+---
+
 ## Information architecture (chapters in order)
 
 The home page is a long, scroll-driven journey. Each chapter also has its own deep-link anchor (and a dedicated sub-page if the content is large).
@@ -67,7 +142,7 @@ Ask me to confirm the **real years / timeline** for each chapter. Some chapters 
 
 ## Chapter specs
 
-For every chapter, use this structure: **chapter number + title → one-sentence intro → highlights → evidence (projects, media, certificates) → skills → "what I learned" takeaway**. Keep each chapter's text short and scannable.
+For every chapter, use this structure: **chapter number + title → one-sentence intro → highlights → evidence (projects, media, certificates) → skills → "what I learned" takeaway**. Keep each chapter's text short and scannable. **Present every chapter as a parallax scene** following the template in "Parallax storytelling direction"; the structure above is the content that goes inside each scene.
 
 ### 1. School — "Foundation"
 - Achievement timeline (year, title, short description, optional certificate or photo).
@@ -284,8 +359,8 @@ Each achievement/project item should support: `title`, `date`, `description`, `t
 1. Confirm the stack, install the approved libraries (`three`, `@react-three/fiber`, `@react-three/drei`, `gsap`, `framer-motion`/`motion`), then set up tokens (base + per-chapter variables).
 2. Build the layout shell: nav, progress rail, footer, and chapter wrapper component with the section header pattern.
 3. Define the content schema and placeholder data files for every chapter.
-4. Build the Prologue/hero.
-5. Build chapters **one at a time in order** (School → College → Media → Communication → Teaching → MCA → BDM & HR → LLB → Future), checking the browser after each.
+4. Build the Prologue/hero: letter-by-letter name preloader, layered portrait with parallax, and the "Choose your lens" selector.
+5. Build chapters **one at a time in order** (School → College → Media → Communication → Teaching → MCA → BDM & HR → LLB → Future), checking the browser after each. Build each as a parallax scene: gather or create its layer art, then add the pinned beats and scroll choreography, then the reduced-motion fallback. Interview me for each chapter's story before writing any narrative copy.
 6. Implement the chapter-theme transition on scroll and the lens filter, then add the persistent 3D canvas, GSAP scroll choreography, and Framer Motion page transitions, with the fallback path built alongside each effect rather than afterward.
 7. Polish: hover/focus states, reveal animations, favicon, OG image, 404 page.
 8. Audit: accessibility checklist, responsive tests, Lighthouse, and a read-through for any claim I did not provide.
@@ -304,6 +379,7 @@ Make small commits per step (e.g. `feat: chapter theme system`, `feat: media sho
 - Passes the accessibility checklist and Lighthouse targets; works on mobile and desktop.
 - Three.js, GSAP, and Framer Motion are used with clear responsibilities, no property conflicts, no leaks, and a working fallback for reduced-motion, low-end, and no-WebGL users.
 - The experience feels award-caliber (distinctive art direction, polished transitions, memorable signature moments) without hurting readability or performance.
+- Scrolling the site feels like a story about me: layered parallax scenes, pinned numbered beats, and chapter-to-chapter transitions, all written in my real voice with nothing invented, and nothing copied from the reference site.
 - Build and dev server run cleanly.
 - Final summary lists: what was built, the files touched, content I still need to provide, decisions awaiting my input, and how to revert.
 
@@ -313,4 +389,5 @@ Make small commits per step (e.g. `feat: chapter theme system`, `feat: media sho
 - Adding any content I did not provide, including bios, stats, skill levels, testimonials, or future goals.
 - Removing existing sections or pages from a current project.
 - Using any music, footage, font, or image whose license is unclear.
+- Using stock or AI-generated imagery, or any photo of a real person, for the parallax layers.
 - Publishing or deploying anything.

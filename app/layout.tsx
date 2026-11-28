@@ -37,7 +37,7 @@ const stixTwoText = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0b0d12",
+  themeColor: "#07090e",
   colorScheme: "dark",
 };
 
@@ -83,7 +83,6 @@ export default async function RootLayout({
 }>) {
   const data = await getMasterPortfolioData();
 
-  // Structured data strictly limited to confirmed facts
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -105,16 +104,15 @@ export default async function RootLayout({
       lang="en"
       className={`${openSans.variable} ${sourceCodePro.variable} ${stixTwoText.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text)] overflow-x-hidden font-sans relative">
+      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text)] font-sans relative">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
 
-        {/* Skip Links for Accessibility */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-sm focus:bg-[var(--chapter-accent)] focus:text-[var(--chapter-accent-contrast)] focus:font-mono focus:text-xs focus:font-bold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[var(--chapter-accent)] focus:text-[var(--chapter-accent-contrast)] focus:font-mono focus:text-xs focus:font-bold"
         >
           Skip to main content
         </a>

@@ -1,73 +1,63 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useJourney } from "@/components/journey/JourneyContext";
 
+function subscribePointerFine(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const mq = window.matchMedia("(pointer: fine)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getPointerFineSnapshot() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(pointer: fine)").matches;
+}
+
 export function CustomCursor() {
   const { reducedMotion, skipAnimations } = useJourney();
-  const [finePointer, setFinePointer] = useState(false);
-  const [isPointerInteractive, setIsPointerInteractive] = useState(false);
+  const hasFinePointer = useSyncExternalStore(
+    subscribePointerFine,
+    getPointerFineSnapshot,
+    () => false
+  );
+  const [visible, setVisible] = useState(false);
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
-  const springX = useSpring(cursorX, { stiffness: 520, damping: 38, mass: 0.4 });
-  const springY = useSpring(cursorY, { stiffness: 520, damping: 38, mass: 0.4 });
+  const springX = useSpring(cursorX, { stiffness: 440, damping: 32, mass: 0.35 });
+  const springY = useSpring(cursorY, { stiffness: 440, damping: 32, mass: 0.35 });
 
-  const enabled = finePointer && !reducedMotion && !skipAnimations;
+  const enabled = hasFinePointer && !reducedMotion && !skipAnimations;
 
   useEffect(() => {
-    const mqFine = window.matchMedia("(pointer: fine)");
-    const mqHover = window.matchMedia("(hover: none)");
-    const syncPointer = () => {
-      setFinePointer(mqFine.matches && !mqHover.matches);
+    if (!enabled) return;
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      cursorX.set(e.clientX - 14);
+      cursorY.set(e.clientY - 14);
+      setVisible(true);
     };
+    const onLeave = () => setVisible(false);
 
-    const rafId = window.requestAnimationFrame(syncPointer);
-    mqFine.addEventListener("change", syncPointer);
-    mqHover.addEventListener("change", syncPointer);
-
-    const onMove = (e: MouseEvent) => {
-      cursorX.set(e.clientX);
-      cursorY.set(e.clientY);
-      const target = e.target as HTMLElement | null;
-      const interactive = Boolean(
-        target?.closest("a, button, input, textarea, select, [role='slider'], [role='tab']")
-      );
-      setIsPointerInteractive(interactive);
-    };
-
-    window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("mouseleave", onLeave);
     return () => {
-      window.cancelAnimationFrame(rafId);
-      mqFine.removeEventListener("change", syncPointer);
-      mqHover.removeEventListener("change", syncPointer);
-      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
     };
-  }, [cursorX, cursorY]);
+  }, [enabled, cursorX, cursorY]);
 
-  if (!enabled) return null;
+  if (!enabled || !visible) return null;
 
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 z-[120] pointer-events-none hidden md:block"
-      style={{
-        x: springX,
-        y: springY,
-        translateX: "-50%",
-        translateY: "-50%",
-      }}
-    >
-      <motion.div
-        animate={{
-          width: isPointerInteractive ? 36 : 16,
-          height: isPointerInteractive ? 36 : 16,
-          opacity: isPointerInteractive ? 0.85 : 0.5,
-        }}
-        transition={{ type: "spring", stiffness: 400, damping: 28 }}
-        className="rounded-full border border-[var(--chapter-accent)] bg-[var(--chapter-accent)]/10"
-      />
-    </motion.div>
+      style={{ x: springX, y: springY, borderColor: "var(--chapter-accent)" }}
+      className="fixed top-0 left-0 z-[180] h-7 w-7 rounded-full border opacity-55 pointer-events-none hidden lg:block transition-colors duration-300"
+    />
   );
 }

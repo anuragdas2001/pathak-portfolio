@@ -10,7 +10,7 @@ import React, {
   useState,
 } from "react";
 import type { ChapterSlug, LensId } from "@/data/types";
-import { CHAPTER_REGISTRY, getChapterMeta } from "@/lib/chapters";
+import { LENS_OPTIONS, getChapterIndex, getChapterMeta } from "@/lib/chapters";
 
 interface JourneyContextValue {
   activeChapter: ChapterSlug;
@@ -21,9 +21,9 @@ interface JourneyContextValue {
   skipAnimations: boolean;
   setSkipAnimations: (skip: boolean) => void;
   enable3D: boolean;
-  isLowEndDevice: boolean;
-  journeyProgressRef: React.MutableRefObject<number>;
+  scrollProgressRef: React.MutableRefObject<number>;
   activeIndexRef: React.MutableRefObject<number>;
+  activeLensRef: React.MutableRefObject<LensId>;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   jumpToChapter: (slug: ChapterSlug) => void;
 }
@@ -36,7 +36,9 @@ function detectWebGLSupport(): boolean {
     const canvas = document.createElement("canvas");
     return Boolean(
       window.WebGLRenderingContext &&
-        (canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
+        (canvas.getContext("webgl2") ||
+          canvas.getContext("webgl") ||
+          canvas.getContext("experimental-webgl"))
     );
   } catch {
     return false;
@@ -49,16 +51,15 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [skipAnimations, setSkipAnimations] = useState(false);
   const [enable3D, setEnable3D] = useState(false);
-  const [isLowEndDevice, setIsLowEndDevice] = useState(false);
 
-  const journeyProgressRef = useRef(0);
+  const scrollProgressRef = useRef(0);
   const activeIndexRef = useRef(0);
+  const activeLensRef = useRef<LensId>("all");
   const pointerRef = useRef({ x: 0, y: 0 });
 
-  // Evaluate motion preference, Save-Data, hardware capabilities, and WebGL after paint
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateCapabilities = () => {
+    const evaluateDevice = () => {
       const prefersReduced = mq.matches;
       setReducedMotion(prefersReduced);
 
@@ -71,23 +72,26 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
         typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 2;
       const lowMemory = typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2;
       const smallViewport = window.innerWidth < 640;
-      const lowEnd = saveData || lowCores || lowMemory || smallViewport;
-      setIsLowEndDevice(lowEnd);
 
-      const hasWebGL = detectWebGLSupport();
-      setEnable3D(hasWebGL && !prefersReduced && !saveData && !lowCores && !lowMemory);
+      setEnable3D(
+        detectWebGLSupport() &&
+          !prefersReduced &&
+          !saveData &&
+          !lowCores &&
+          !lowMemory &&
+          !smallViewport
+      );
     };
 
-    updateCapabilities();
-    mq.addEventListener("change", updateCapabilities);
-    window.addEventListener("resize", updateCapabilities, { passive: true });
+    evaluateDevice();
+    mq.addEventListener("change", evaluateDevice);
+    window.addEventListener("resize", evaluateDevice, { passive: true });
     return () => {
-      mq.removeEventListener("change", updateCapabilities);
-      window.removeEventListener("resize", updateCapabilities);
+      mq.removeEventListener("change", evaluateDevice);
+      window.removeEventListener("resize", evaluateDevice);
     };
   }, []);
 
-  // Track pointer position in a mutable ref (zero React re-renders)
   useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -98,38 +102,50 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("pointermove", onPointerMove);
   }, []);
 
-  // Track global scroll progress in a mutable ref for Three.js without React state churn
   useEffect(() => {
-    const updateScrollRef = () => {
+    const updateScroll = () => {
       const maxScroll = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      journeyProgressRef.current = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      scrollProgressRef.current = Math.min(1, Math.max(0, window.scrollY / maxScroll));
     };
-    updateScrollRef();
-    window.addEventListener("scroll", updateScrollRef, { passive: true });
-    return () => window.removeEventListener("scroll", updateScrollRef);
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+    };
   }, []);
 
-  // Smoothly cross-fade active chapter mood CSS variables
+  // Sync active chapter theme tokens across document root
   useEffect(() => {
     const meta = getChapterMeta(activeChapter);
-    const idx = CHAPTER_REGISTRY.findIndex((c) => c.slug === activeChapter);
-    activeIndexRef.current = idx >= 0 ? idx : 0;
+    activeIndexRef.current = getChapterIndex(activeChapter);
+
+    const lensSwatch = LENS_OPTIONS.find((l) => l.id === activeLens);
+    const accent =
+      activeChapter === "prologue" && activeLens !== "all" && lensSwatch
+        ? lensSwatch.color
+        : meta.accent;
 
     const root = document.documentElement;
-    root.style.setProperty("--chapter-accent", meta.accent);
+    root.style.setProperty("--chapter-accent", accent);
     root.style.setProperty("--chapter-accent-2", meta.accent2);
     root.style.setProperty("--chapter-accent-contrast", meta.accentContrast);
     root.style.setProperty("--chapter-bg-tint", meta.bgTint);
-  }, [activeChapter]);
+  }, [activeChapter, activeLens]);
+
+  useEffect(() => {
+    activeLensRef.current = activeLens;
+  }, [activeLens]);
 
   const jumpToChapter = useCallback(
     (slug: ChapterSlug) => {
-      const el = document.getElementById(slug);
-      if (el) {
-        el.scrollIntoView({
+      const target = document.getElementById(slug);
+      if (target) {
+        target.scrollIntoView({
           behavior: reducedMotion || skipAnimations ? "auto" : "smooth",
         });
         setActiveChapter(slug);
@@ -150,21 +166,13 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
       skipAnimations,
       setSkipAnimations,
       enable3D: enable3D && !skipAnimations,
-      isLowEndDevice,
-      journeyProgressRef,
+      scrollProgressRef,
       activeIndexRef,
+      activeLensRef,
       pointerRef,
       jumpToChapter,
     }),
-    [
-      activeChapter,
-      activeLens,
-      reducedMotion,
-      skipAnimations,
-      enable3D,
-      isLowEndDevice,
-      jumpToChapter,
-    ]
+    [activeChapter, activeLens, reducedMotion, skipAnimations, enable3D, jumpToChapter]
   );
 
   return <JourneyContext.Provider value={value}>{children}</JourneyContext.Provider>;
@@ -177,4 +185,3 @@ export function useJourney() {
   }
   return ctx;
 }
-

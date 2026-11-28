@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { BookMarked, Camera } from "lucide-react";
+import { useGSAP } from "@gsap/react";
+import { Camera } from "lucide-react";
 import type { SchoolChapterData } from "@/data/types";
-import { ChapterWrapper } from "@/components/journey/ChapterWrapper";
+import { ChapterSceneShell } from "@/components/journey/ChapterSceneShell";
 import { useJourney } from "@/components/journey/JourneyContext";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface SchoolChapterProps {
   data: SchoolChapterData;
@@ -25,6 +26,8 @@ export function SchoolChapter({
   const [selectedTab, setSelectedTab] = useState<string>("All");
   const gridRef = useRef<HTMLDivElement>(null);
 
+  const allowMotion = !reducedMotion && !skipAnimations;
+
   const categories = useMemo(() => {
     const cats = new Set<string>(["All"]);
     data.items.forEach((item) => {
@@ -38,55 +41,55 @@ export function SchoolChapter({
     return data.items.filter((i) => i.category === selectedTab);
   }, [data.items, selectedTab]);
 
-  // GSAP paper-unfold reveal on scroll
-  useEffect(() => {
-    if (reducedMotion || skipAnimations || !gridRef.current) return;
+  useGSAP(
+    () => {
+      if (!allowMotion || !gridRef.current) return;
+      const cards = gridRef.current.querySelectorAll(".polaroid-card");
+      if (cards.length === 0) return;
 
-    const ctx = gsap.context(() => {
-      const cards = gridRef.current?.querySelectorAll(".polaroid-card");
-      if (cards && cards.length > 0) {
-        gsap.fromTo(
-          cards,
-          { y: 24, rotateX: 8, opacity: 0 },
-          {
-            y: 0,
-            rotateX: 0,
-            opacity: 1,
-            duration: 0.65,
-            stagger: 0.1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: "top 82%",
-              once: true,
-            },
-          }
-        );
-      }
-    }, gridRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion, skipAnimations, selectedTab]);
+      gsap.fromTo(
+        cards,
+        { y: 24, rotateX: 8, opacity: 0 },
+        {
+          y: 0,
+          rotateX: 0,
+          opacity: 1,
+          duration: 0.62,
+          stagger: 0.09,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 85%",
+            once: true,
+          },
+        }
+      );
+    },
+    { scope: gridRef, dependencies: [allowMotion, selectedTab] }
+  );
 
   return (
-    <ChapterWrapper
+    <ChapterSceneShell
       meta={data.meta}
+      scene={data.scene}
+      isMovementStart
+      movementRoman="I"
       lenses={["tech", "media", "teaching", "legal", "business"]}
       showSubpageLink={showSubpageLink}
       hideFooterNav={hideFooterNav}
       decorativeLayer={
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none mood-paper-grid opacity-70"
+          className="absolute inset-0 pointer-events-none mood-paper-grid opacity-60"
         />
       }
     >
-      {/* Notebook-Tab Filter */}
-      <div className="space-y-6">
+      <div className="space-y-8">
+        {/* Notebook Tab Selector */}
         <div
           role="tablist"
           aria-label="Filter school milestones by category"
-          className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-3"
+          className="flex flex-wrap items-center gap-4 border-b border-[var(--border)]"
         >
           {categories.map((cat) => {
             const active = selectedTab === cat;
@@ -97,32 +100,35 @@ export function SchoolChapter({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedTab(cat)}
-                className={`inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-t-md border border-b-0 font-mono text-xs transition-colors cursor-pointer ${
+                className={`relative pb-3 min-h-[44px] font-mono text-xs transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#1a160d] border-[#f59e0b]/60 text-[#fbbf24] font-bold"
-                    : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)]"
+                    ? "text-[#fbbf24] font-semibold"
+                    : "text-[var(--text-muted)] hover:text-[var(--text)]"
                 }`}
               >
-                <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{cat}</span>
+                {cat}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#f59e0b]"
+                  />
+                )}
               </button>
             );
           })}
         </div>
 
-        {/* Polaroid-style Achievement Cards */}
+        {/* Polaroid Achievement Cards */}
         <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {visibleItems.map((item, idx) => (
             <article
               key={item.id}
-              className="polaroid-card journey-card p-4 pb-6 flex flex-col justify-between gap-4"
-              style={{ "--card-accent": data.meta.accent } as React.CSSProperties}
+              className="polaroid-card journey-card rounded-lg p-4 pb-6 flex flex-col justify-between gap-5"
             >
-              {/* Polaroid Frame */}
               <div className="space-y-4">
-                <div className="aspect-[4/3] w-full rounded-sm border border-[#f59e0b]/25 bg-[#15120b] flex flex-col items-center justify-center p-4 text-center gap-2">
-                  <Camera className="h-7 w-7 text-[#f59e0b]/70" aria-hidden="true" />
-                  <span className="font-mono text-[11px] text-[#fbbf24]">
+                <div className="aspect-[4/3] w-full rounded border border-[#f59e0b]/25 bg-[#120f09]/85 flex flex-col items-center justify-center p-4 text-center gap-2">
+                  <Camera className="h-6 w-6 text-[#f59e0b]/70" aria-hidden="true" />
+                  <span className="font-mono text-[11px] text-[#fbbf24]/90">
                     {item.media?.caption ?? "TODO: Add verified photo or certificate"}
                   </span>
                 </div>
@@ -136,8 +142,7 @@ export function SchoolChapter({
                       #{String(idx + 1).padStart(2, "0")} · {item.date}
                     </span>
                   </div>
-
-                  <h3 className="font-serif text-xl font-bold text-[var(--text)] leading-snug">
+                  <h3 className="font-serif text-lg font-semibold text-[var(--text)] leading-snug">
                     {item.title}
                   </h3>
                   <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -146,21 +151,16 @@ export function SchoolChapter({
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 px-1">
+              <div className="flex flex-wrap gap-x-2.5 gap-y-1 px-1 font-mono text-[10px] text-[#fbbf24]/85">
                 {item.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 rounded-sm border border-[#f59e0b]/30 bg-[#f59e0b]/10 font-mono text-[10px] text-[#fbbf24]"
-                  >
-                    {tag}
-                  </span>
+                  <span key={tag}>#{tag}</span>
                 ))}
               </div>
             </article>
           ))}
         </div>
       </div>
-    </ChapterWrapper>
+    </ChapterSceneShell>
   );
 }
 

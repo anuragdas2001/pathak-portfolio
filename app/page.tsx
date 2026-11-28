@@ -1,5 +1,5 @@
 import { getMasterPortfolioData } from "@/data/portfolioService";
-import { PrologueSection } from "@/components/chapters/PrologueSection";
+import { PrologueHero } from "@/components/chapters/PrologueHero";
 import { SchoolChapter } from "@/components/chapters/SchoolChapter";
 import { CollegeChapter } from "@/components/chapters/CollegeChapter";
 import { MediaChapter } from "@/components/chapters/MediaChapter";
@@ -16,7 +16,7 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col w-full">
-      <PrologueSection profile={data.profile} />
+      <PrologueHero profile={data.profile} />
       <SchoolChapter data={data.school} />
       <CollegeChapter data={data.college} />
       <MediaChapter data={data.media} />

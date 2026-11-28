@@ -6,7 +6,7 @@
     "title": "BDM & HR — The Business",
     "subtitle": "Connecting technical execution with partnerships, growth funnels, recruitment, and people ops.",
     "years": "TODO: Add years for BDM & HR roles",
-    "parallelTrack": "Business & People Track",
+    "parallelTrack": "Movement III · Depth",
     "intro": "TODO: Add a one-sentence intro summarizing your hands-on experience across Business Development Management (BDM) and Human Resources (HR).",
     "takeaway": "TODO: Add your core business/HR takeaway — aligning client outcomes with structured hiring, onboarding, and team culture.",
     "skills": [
@@ -19,6 +19,45 @@
     "accent": "#eab308",
     "accent2": "#93c5fd",
     "bgTint": "rgba(30, 58, 95, 0.14)"
+  },
+  "scene": {
+    "movement": "Depth",
+    "metaLabel": "TODO: Years · Partnerships, Funnels & People Ops",
+    "headlineUpright": "Strategy &",
+    "headlineItalic": "People_",
+    "beats": [
+      {
+        "number": "01.",
+        "caption": "TODO: Beat 1 — Business development, client outreach, partnerships, and solution pitching.",
+        "visualTitle": "BDM Growth Funnel",
+        "visualDetail": "TODO: Add verified BDM engagements, outreach strategy, or client outcomes.",
+        "isTodo": true
+      },
+      {
+        "number": "02.",
+        "caption": "Engineered QuidAI, Vryno Bookings, and Vryno HRMS to streamline recruiting and HR ops.",
+        "visualTitle": "35% Faster Shortlisting · 60% Less Scheduling",
+        "visualDetail": "HR tech execution carried over from Shubpy Solutions engineering history."
+      },
+      {
+        "number": "03.",
+        "caption": "TODO: Beat 3 — Direct HR recruitment, onboarding, training, and team engagement.",
+        "visualTitle": "People Operations",
+        "visualDetail": "TODO: Add direct HR interviews, onboarding, or training outcomes.",
+        "isTodo": true
+      }
+    ],
+    "pullQuote": "TODO: Add a personal reflection on what connecting business outcomes and people taught you.",
+    "evidenceLabel": "Funnels & Case Studies",
+    "evidenceHref": "#business-hr-evidence",
+    "bridgeLine": "Understanding contracts, negotiations, and governance pointed directly toward studying Law.",
+    "layers": [
+      { "depth": "background", "label": "Corporate skyline silhouette", "speed": 0.2 },
+      { "depth": "midground", "label": "Rising growth graph lines", "speed": 0.5 },
+      { "depth": "subject", "label": "BDM & HR funnel stage", "speed": 1.0 },
+      { "depth": "foreground", "label": "Connected people-node network", "speed": 1.3 },
+      { "depth": "grain", "label": "Deep navy atmospheric tint", "speed": 0.1 }
+    ]
   },
   "pillars": [
     {
@@ -116,4 +155,3 @@
     }
   ]
 }
-

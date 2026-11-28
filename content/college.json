@@ -6,7 +6,7 @@
     "title": "College — Growth",
     "subtitle": "Expanding from classrooms to communities, fests, competitions, and early engineering.",
     "years": "TODO: Add real college years (e.g., 2019 — 2022)",
-    "parallelTrack": "Undergraduate Track",
+    "parallelTrack": "Movement I · Roots",
     "intro": "TODO: Add your undergraduate degree, college/university name, and a one-sentence intro to your college years.",
     "takeaway": "TODO: Add your college takeaway — how organising events, coding competitively, and collaborating shaped your confidence.",
     "skills": [
@@ -17,6 +17,45 @@
     "accent": "#14b8a6",
     "accent2": "#38bdf8",
     "bgTint": "rgba(20, 184, 166, 0.06)"
+  },
+  "scene": {
+    "movement": "Roots",
+    "metaLabel": "TODO: Years · College & University",
+    "headlineUpright": "Campus",
+    "headlineItalic": "Growth_",
+    "beats": [
+      {
+        "number": "01.",
+        "caption": "TODO: Beat 1 — Stepping into undergraduate studies & finding your tribe.",
+        "visualTitle": "Degree & Campus",
+        "visualDetail": "TODO: Add undergraduate degree, college name, and early milestones.",
+        "isTodo": true
+      },
+      {
+        "number": "02.",
+        "caption": "TODO: Beat 2 — Organizing college fests, clubs, or student committees.",
+        "visualTitle": "Fests & Committees",
+        "visualDetail": "TODO: Add events organised, societies led, or campus roles.",
+        "isTodo": true
+      },
+      {
+        "number": "03.",
+        "caption": "Competing globally across Codeforces (1283), CodeChef (Global Rank 115), and LeetCode (Top 3.3%).",
+        "visualTitle": "Competitive Coding Arena",
+        "visualDetail": "Verified competitive programming ranks carried over from portfolio history."
+      }
+    ],
+    "pullQuote": "TODO: Add a short first-person takeaway from your college years.",
+    "evidenceLabel": "Campus Badges & CP Ranks",
+    "evidenceHref": "#college-evidence",
+    "bridgeLine": "Alongside campus life, creative storytelling and stage work began running in parallel.",
+    "layers": [
+      { "depth": "background", "label": "Multi-depth campus skyline silhouettes", "speed": 0.2 },
+      { "depth": "midground", "label": "Ambient teal light bokeh", "speed": 0.5 },
+      { "depth": "subject", "label": "ID-card & rank showcase", "speed": 1.0 },
+      { "depth": "foreground", "label": "Drifting badge silhouettes", "speed": 1.3 },
+      { "depth": "grain", "label": "Subtle optical vignette", "speed": 0.1 }
+    ]
   },
   "counters": [
     {
@@ -106,4 +145,3 @@
     }
   ]
 }
-

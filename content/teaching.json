@@ -6,7 +6,7 @@
     "title": "Teaching — The Classroom",
     "subtitle": "Translating complex systems into intuitive mental models for learners.",
     "years": "May 2024 — Oct 2024 (+ TODO: add earlier/later teaching)",
-    "parallelTrack": "Educator & Mentor Track",
+    "parallelTrack": "Movement II · Craft (Educator)",
     "intro": "Mentoring 250+ aspiring engineers taught me that true mastery is measured by how clearly you can help someone else succeed.",
     "takeaway": "Teaching forces precision: breaking down state, architecture, and debugging into calm, repeatable steps.",
     "skills": [
@@ -19,6 +19,44 @@
     "accent": "#34d399",
     "accent2": "#6ee7b7",
     "bgTint": "rgba(52, 211, 153, 0.06)"
+  },
+  "scene": {
+    "movement": "Craft",
+    "metaLabel": "May 2024 — Oct 2024 · Coding Ninjas & Mentoring",
+    "headlineUpright": "In The",
+    "headlineItalic": "Classroom_",
+    "beats": [
+      {
+        "number": "01.",
+        "caption": "Mentored 250+ students across React, Redux Toolkit, Vite, and modern JavaScript.",
+        "visualTitle": "250+ Learners Guided",
+        "visualDetail": "Verified Teaching Assistant tenure at Coding Ninjas (May — Oct 2024)."
+      },
+      {
+        "number": "02.",
+        "caption": "Resolved 500+ technical doubts and reviewed 100+ student capstone projects.",
+        "visualTitle": "500+ Doubts · 100+ Capstones",
+        "visualDetail": "Enforced clean component boundaries, debugging habits, and architectural rigor."
+      },
+      {
+        "number": "03.",
+        "caption": "Maintained a 4.9/5 performance rating across cohorts.",
+        "visualTitle": "4.9 / 5 Cohort Rating",
+        "visualDetail": "TODO: Add any additional subjects, school/college tutoring, or sample lesson materials.",
+        "isTodo": true
+      }
+    ],
+    "pullQuote": "Teaching forces precision: you only truly understand a concept when you can make it effortless for someone else.",
+    "evidenceLabel": "Mentoring & Lesson Cards",
+    "evidenceHref": "#teaching-evidence",
+    "bridgeLine": "Deep technical mentoring ran straight into postgraduate specialization and security.",
+    "layers": [
+      { "depth": "background", "label": "Chalkboard matte surface", "speed": 0.2 },
+      { "depth": "midground", "label": "Self-drawing chalk diagram doodles", "speed": 0.5 },
+      { "depth": "subject", "label": "Philosophy & mentoring beats", "speed": 1.0 },
+      { "depth": "foreground", "label": "Drifting notebook shapes", "speed": 1.3 },
+      { "depth": "grain", "label": "Chalk dust texture", "speed": 0.1 }
+    ]
   },
   "philosophy": "TODO: Draft for your review — 'Meet learners where they are, build from first principles rather than memorised syntax, and treat every debugging session as a shared investigation.' Edit with your own teaching philosophy.",
   "mentoringHighlights": [
@@ -77,4 +115,3 @@
     }
   ]
 }
-

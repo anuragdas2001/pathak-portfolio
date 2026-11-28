@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { BriefcaseBusiness, Users } from "lucide-react";
 import type { BusinessHrChapterData } from "@/data/types";
-import { ChapterWrapper } from "@/components/journey/ChapterWrapper";
+import { ChapterSceneShell } from "@/components/journey/ChapterSceneShell";
 import { useJourney } from "@/components/journey/JourneyContext";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface BusinessHrChapterProps {
   data: BusinessHrChapterData;
@@ -27,88 +28,84 @@ export function BusinessHrChapter({
   >("All");
   const diagramRef = useRef<HTMLDivElement>(null);
 
+  const allowMotion = !reducedMotion && !skipAnimations;
+
   const visibleCases = useMemo(() => {
     if (pillarFilter === "All") return data.caseStudies;
     return data.caseStudies.filter((c) => c.pillar === pillarFilter);
   }, [data.caseStudies, pillarFilter]);
 
-  // GSAP self-drawing funnel connector lines on scroll
-  useEffect(() => {
-    if (reducedMotion || skipAnimations || !diagramRef.current) return;
+  useGSAP(
+    () => {
+      if (!allowMotion || !diagramRef.current) return;
 
-    const ctx = gsap.context(() => {
-      const lines = diagramRef.current?.querySelectorAll(".funnel-connector");
-      if (lines && lines.length > 0) {
-        gsap.fromTo(
-          lines,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            duration: 0.8,
-            stagger: 0.12,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: diagramRef.current,
-              start: "top 82%",
-              once: true,
-            },
-          }
-        );
-      }
-    }, diagramRef);
+      const lines = diagramRef.current.querySelectorAll(".funnel-connector");
+      if (lines.length === 0) return;
 
-    return () => ctx.revert();
-  }, [reducedMotion, skipAnimations]);
+      gsap.fromTo(
+        lines,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: diagramRef.current,
+            start: "top 84%",
+            once: true,
+          },
+        }
+      );
+    },
+    { scope: diagramRef, dependencies: [allowMotion] }
+  );
 
   return (
-    <ChapterWrapper
+    <ChapterSceneShell
       meta={data.meta}
+      scene={data.scene}
       lenses={["business"]}
       showSubpageLink={showSubpageLink}
       hideFooterNav={hideFooterNav}
     >
-      <div className="space-y-10">
-        {/* Dual Funnel Pillars: Business Development & Human Resources */}
-        <div ref={diagramRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="space-y-12">
+        {/* Self-Drawing BDM & HR Funnel Diagrams */}
+        <div ref={diagramRef} className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {data.pillars.map((pillar) => {
             const isBd = pillar.title === "Business Development";
+            const accent = isBd ? "#eab308" : "#93c5fd";
             return (
-              <div
-                key={pillar.title}
-                className="journey-card p-6 sm:p-7 space-y-5"
-                style={{ "--card-accent": isBd ? "#eab308" : "#93c5fd" } as React.CSSProperties}
-              >
-                <div className="flex items-center gap-2.5">
+              <div key={pillar.title} className="space-y-5">
+                <div className="flex items-center gap-2.5 border-b border-[var(--border)] pb-3">
                   {isBd ? (
-                    <BriefcaseBusiness className="h-5 w-5 text-[#eab308]" aria-hidden="true" />
+                    <BriefcaseBusiness className="h-4 w-4 text-[#eab308]" aria-hidden="true" />
                   ) : (
-                    <Users className="h-5 w-5 text-[#93c5fd]" aria-hidden="true" />
+                    <Users className="h-4 w-4 text-[#93c5fd]" aria-hidden="true" />
                   )}
-                  <h3 className="text-xl font-bold text-[var(--text)]">{pillar.title}</h3>
+                  <h3 className="font-serif text-2xl font-semibold text-[var(--text)]">
+                    {pillar.title}
+                  </h3>
                 </div>
 
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                   {pillar.summary}
                 </p>
 
-                {/* Process Funnel Diagram */}
-                <ol className="space-y-3">
+                <ol className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
                   {pillar.funnelStages.map((step, idx) => (
-                    <li
-                      key={step.stage}
-                      className="p-3 rounded-sm border border-[var(--border)] bg-[var(--bg)]/70 space-y-1.5"
-                    >
+                    <li key={step.stage} className="py-3.5 space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-semibold text-[#eab308]">
+                        <span className="font-mono text-xs font-semibold" style={{ color: accent }}>
                           {step.stage}
                         </span>
                         <span
                           aria-hidden="true"
                           className="funnel-connector h-[2px] origin-left rounded-full"
                           style={{
-                            width: `${90 - idx * 14}px`,
-                            backgroundColor: isBd ? "#eab308" : "#93c5fd",
-                            opacity: 0.6,
+                            width: `${96 - idx * 14}px`,
+                            backgroundColor: accent,
+                            opacity: 0.65,
                           }}
                         />
                       </div>
@@ -121,16 +118,16 @@ export function BusinessHrChapter({
           })}
         </div>
 
-        {/* Case Studies: Context -> My Role -> Actions -> Outcome */}
-        <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-[#eab308]">
-              Case Studies // Context → Role → Actions → Outcome
+        {/* Case Studies */}
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#eab308]">
+              Case Studies · Context → Role → Actions → Outcome
             </h3>
             <div
               role="group"
               aria-label="Filter case studies by pillar"
-              className="flex flex-wrap gap-2"
+              className="flex flex-wrap gap-3"
             >
               {(["All", "Business Development", "Human Resources"] as const).map((tab) => (
                 <button
@@ -138,10 +135,10 @@ export function BusinessHrChapter({
                   type="button"
                   aria-pressed={pillarFilter === tab}
                   onClick={() => setPillarFilter(tab)}
-                  className={`px-3 min-h-[40px] rounded-sm border font-mono text-xs cursor-pointer transition-colors ${
+                  className={`font-mono text-xs cursor-pointer min-h-[36px] px-2 transition-colors ${
                     pillarFilter === tab
-                      ? "border-[#eab308] bg-[#eab308]/15 text-[#fde047] font-bold"
-                      : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]"
+                      ? "text-[#fde047] font-semibold underline underline-offset-4"
+                      : "text-[var(--text-muted)] hover:text-[var(--text)]"
                   }`}
                 >
                   {tab}
@@ -154,18 +151,16 @@ export function BusinessHrChapter({
             {visibleCases.map((cs) => (
               <article
                 key={cs.id}
-                className="journey-card p-6 flex flex-col justify-between gap-4"
-                style={{
-                  "--card-accent":
-                    cs.pillar === "Business Development" ? "#eab308" : "#93c5fd",
-                } as React.CSSProperties}
+                className="journey-card rounded-lg p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                     <span className="text-[#93c5fd] uppercase">{cs.pillar}</span>
                     <span className="text-[var(--text-muted)]">{cs.date}</span>
                   </div>
-                  <h4 className="text-lg font-bold text-[var(--text)]">{cs.title}</h4>
+                  <h4 className="font-serif text-lg font-semibold text-[var(--text)]">
+                    {cs.title}
+                  </h4>
 
                   <dl className="space-y-2 text-xs">
                     <div>
@@ -193,14 +188,9 @@ export function BusinessHrChapter({
                   </dl>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-[10px] text-[var(--text-muted)]">
                   {cs.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2 py-0.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono text-[10px] text-[var(--text-secondary)]"
-                    >
-                      {t}
-                    </span>
+                    <span key={t}>#{t}</span>
                   ))}
                 </div>
               </article>
@@ -208,32 +198,23 @@ export function BusinessHrChapter({
           </div>
         </div>
 
-        {/* Skills Matrix */}
-        <div
-          className="journey-card p-6 space-y-4"
-          style={{ "--card-accent": "#eab308" } as React.CSSProperties}
-        >
-          <h3 className="font-mono text-xs uppercase tracking-widest text-[#93c5fd]">
-            BDM &amp; HR Capability Matrix
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {data.skillsMatrix.map((row) => (
-              <div
-                key={row.domain}
-                className="p-4 rounded-sm border border-[var(--border)] bg-[var(--bg)]/60 space-y-2"
-              >
-                <div className="font-semibold text-sm text-[var(--text)]">{row.domain}</div>
-                <ul className="space-y-1 text-xs text-[var(--text-secondary)] list-disc list-inside">
-                  {row.capabilities.map((cap) => (
-                    <li key={cap}>{cap}</li>
-                  ))}
-                </ul>
+        {/* Capability Matrix */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-[var(--border)]">
+          {data.skillsMatrix.map((row) => (
+            <div key={row.domain} className="space-y-2">
+              <div className="font-mono text-xs uppercase tracking-wider text-[#93c5fd]">
+                {row.domain}
               </div>
-            ))}
-          </div>
+              <ul className="space-y-1 text-sm text-[var(--text-secondary)] list-disc list-inside">
+                {row.capabilities.map((cap) => (
+                  <li key={cap}>{cap}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
-    </ChapterWrapper>
+    </ChapterSceneShell>
   );
 }
 

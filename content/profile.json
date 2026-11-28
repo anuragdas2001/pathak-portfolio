@@ -5,6 +5,7 @@
   "timezone": "IST (UTC+05:30)",
   "email": "anuragdas12921@gmail.com",
   "resumePath": null,
+  "cutoutPortraitPath": null,
   "headlineOptions": [
     "Engineer, Storyteller, Educator & Law Student — One Multi-Disciplinary Journey.",
     "Building Software, Crafting Media, Mentoring Builders & Studying Law.",
@@ -68,20 +69,19 @@
   ],
   "spineTracks": [
     {
-      "label": "Foundations & Formal Academics",
+      "label": "Movement I & III · Formal Academics",
       "span": "School → College → MCA → LLB",
       "chapters": ["school", "college", "mca", "law"]
     },
     {
-      "label": "Creative, Voice & Pedagogy (Parallel)",
+      "label": "Movement II · Craft & Voice (Parallel)",
       "span": "Continuous across chapters",
       "chapters": ["media", "communication", "teaching"]
     },
     {
-      "label": "Industry, Operations & Vision",
+      "label": "Movement III & IV · Industry & Horizon",
       "span": "Engineering + BDM/HR → Horizon",
       "chapters": ["mca", "business-hr", "future"]
     }
   ]
 }
-

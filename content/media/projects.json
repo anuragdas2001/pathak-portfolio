@@ -6,9 +6,9 @@
     "title": "Media & Creative — The Studio",
     "subtitle": "Visual storytelling across film timelines, soundscapes, retouching, and narrative writing.",
     "years": "TODO: Add active media years (parallel track)",
-    "parallelTrack": "Parallel Creative Track",
+    "parallelTrack": "Movement II · Craft (Parallel)",
     "intro": "TODO: Add a one-sentence intro describing your creative media work (film, editing, sound design, photography, and writing).",
-    "takeaway": "TODO: Add what media production taught you — pacing, emotion, clarity, and working seamlessly with creative teams (also reflected in building KPI tools for Enoylity Media Creations).",
+    "takeaway": "TODO: Add what media production taught you — pacing, emotion, clarity, and working seamlessly with creative teams.",
     "skills": [
       "Video Editing (TODO: confirm)",
       "Adobe Premiere Pro (TODO: confirm)",
@@ -20,6 +20,53 @@
     "accent": "#fb923c",
     "accent2": "#ec4899",
     "bgTint": "rgba(251, 146, 60, 0.06)"
+  },
+  "scene": {
+    "movement": "Craft",
+    "metaLabel": "TODO: Years · Parallel Creative Studio",
+    "headlineUpright": "Inside",
+    "headlineItalic": "The Studio_",
+    "beats": [
+      {
+        "number": "01.",
+        "caption": "TODO: Beat 1 — Film & video editing (pacing, narrative cuts, Premiere Pro).",
+        "visualTitle": "V1 // Film Timeline",
+        "visualDetail": "TODO: Add showreel or featured short film details & rights confirmation.",
+        "isTodo": true
+      },
+      {
+        "number": "02.",
+        "caption": "TODO: Beat 2 — Sound design & audio manipulation (foley, mixing, clarity).",
+        "visualTitle": "A1 // Soundscape",
+        "visualDetail": "TODO: Add audio mix or sound design breakdown.",
+        "isTodo": true
+      },
+      {
+        "number": "03.",
+        "caption": "TODO: Beat 3 — Photo editing & color grading in Photoshop.",
+        "visualTitle": "FX // Retouch & Grade",
+        "visualDetail": "TODO: Add original before/after photo pair.",
+        "isTodo": true
+      },
+      {
+        "number": "04.",
+        "caption": "TODO: Beat 4 — Scripts, essays, and content writing.",
+        "visualTitle": "DOC // Narrative Writing",
+        "visualDetail": "TODO: Add featured script or essay excerpt.",
+        "isTodo": true
+      }
+    ],
+    "pullQuote": "TODO: Add a short quote on what filmmaking, sound, and visual craft mean to you.",
+    "evidenceLabel": "Open Timeline & Studio Works",
+    "evidenceHref": "#media-evidence",
+    "bridgeLine": "From visual storytelling on screen to holding attention in person.",
+    "layers": [
+      { "depth": "background", "label": "Warm amber & magenta lens flare", "speed": 0.2 },
+      { "depth": "midground", "label": "Counter-scrolling film-strip tracks", "speed": 0.5 },
+      { "depth": "subject", "label": "Letterbox showreel & timeline", "speed": 1.0 },
+      { "depth": "foreground", "label": "Floating clip frames", "speed": 1.3 },
+      { "depth": "grain", "label": "Subtle cinema film grain", "speed": 0.1 }
+    ]
   },
   "showreel": {
     "title": "TODO: Master Showreel (Confirm Rights & File)",
@@ -125,4 +172,3 @@
     }
   ]
 }
-

@@ -6,7 +6,7 @@
     "title": "Future Goals — The Horizon",
     "subtitle": "Where engineering, creative craft, leadership, and law converge next.",
     "years": "Next 1 → 5+ Years",
-    "parallelTrack": "Convergence Horizon",
+    "parallelTrack": "Movement IV · Horizon",
     "intro": "TODO: Add a one-sentence summary of your long-term mission and how you want these disciplines to converge.",
     "takeaway": "Every chapter — from classroom to studio, terminal to courtroom — is a building block toward one coherent, multi-disciplinary impact.",
     "skills": [
@@ -17,6 +17,45 @@
     "accent": "#38bdf8",
     "accent2": "#f472b6",
     "bgTint": "rgba(56, 189, 248, 0.06)"
+  },
+  "scene": {
+    "movement": "Horizon",
+    "metaLabel": "Next 1 → 5+ Years · Convergence",
+    "headlineUpright": "Toward The",
+    "headlineItalic": "Horizon_",
+    "beats": [
+      {
+        "number": "01.",
+        "caption": "TODO: Short-Term (1 Year) — Immediate milestones across engineering, LLB, and craft.",
+        "visualTitle": "1-Year Horizon",
+        "visualDetail": "TODO: Add your real 1-year targets.",
+        "isTodo": true
+      },
+      {
+        "number": "02.",
+        "caption": "TODO: Mid-Term (3–5 Years) — Building at the intersection of tech, business, and law.",
+        "visualTitle": "3–5 Year Roadmap",
+        "visualDetail": "TODO: Add your real 3–5 year ambitions.",
+        "isTodo": true
+      },
+      {
+        "number": "03.",
+        "caption": "TODO: Long-Term Vision — How all nine chapters unite into one enduring contribution.",
+        "visualTitle": "Full Constellation",
+        "visualDetail": "TODO: Add your authentic long-term vision.",
+        "isTodo": true
+      }
+    ],
+    "pullQuote": "TODO: Add your own personal closing line for visitors reaching the end of the journey.",
+    "evidenceLabel": "Roadmap & Chapter Constellation",
+    "evidenceHref": "#future-evidence",
+    "layers": [
+      { "depth": "background", "label": "Iridescent sunrise horizon", "speed": 0.2 },
+      { "depth": "midground", "label": "Starfield & converging path (SVG)", "speed": 0.5 },
+      { "depth": "subject", "label": "Three-horizon roadmap", "speed": 1.0 },
+      { "depth": "foreground", "label": "Earlier chapters' symbols drifting", "speed": 1.3 },
+      { "depth": "grain", "label": "Atmospheric horizon glow", "speed": 0.1 }
+    ]
   },
   "horizons": [
     {
@@ -57,4 +96,3 @@
   ],
   "closingStatement": "TODO: Add your own personal closing line for visitors reaching the end of the journey."
 }
-
