@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SUBPAGE_SLUGS } from "@/lib/chapters";
+import { CHAPTER_PAGES } from "@/lib/chapters";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://anuragdas-portfolio.vercel.app";
@@ -12,12 +12,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    ...SUBPAGE_SLUGS.map((slug) => ({
-      url: `${baseUrl}/chapters/${slug}`,
+    ...CHAPTER_PAGES.map((chapter) => ({
+      url: `${baseUrl}${chapter.path}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
-      priority: 0.8,
+      priority: 0.85,
     })),
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ];
 }
-

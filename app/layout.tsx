@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { getMasterPortfolioData } from "@/data/portfolioService";
-import { JourneyProvider } from "@/components/journey/JourneyContext";
-import { JourneyChrome } from "@/components/journey/JourneyChrome";
+import { MotionPreferenceProvider } from "@/components/shell/MotionPreferenceContext";
+import { SiteShell } from "@/components/shell/SiteShell";
 
 const openSans = localFont({
   src: [
@@ -37,15 +37,15 @@ const stixTwoText = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#07090e",
+  themeColor: "#0d0e10",
   colorScheme: "dark",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getMasterPortfolioData();
-  const title = `${profile.name} — The Journey | Master Portfolio`;
+  const title = `${profile.name} — The Journey`;
   const description =
-    "A nine-chapter interactive portfolio tracing Anurag Das across School, College, Media & Creative, Communication, Teaching, MCA Tech & Security, BDM & HR, LLB Law, and Future Goals.";
+    "A personal portfolio telling the journey of Anurag Das across School, College, Media & Creative, Communication, Teaching, MCA, BDM & HR, LLB Law, and Future Goals.";
 
   return {
     metadataBase: new URL("https://anuragdas-portfolio.vercel.app"),
@@ -53,14 +53,13 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     keywords: [
       "Anurag Das",
-      "Master Portfolio",
+      "Portfolio",
       "Full Stack Engineer",
-      "AI Application Engineer",
-      "MCA Security",
-      "Media & Filmmaking",
+      "MCA",
+      "Media & Creative",
       "Teaching",
       "BDM & HR",
-      "LLB Law Student",
+      "LLB Student",
     ],
     openGraph: {
       title,
@@ -104,7 +103,7 @@ export default async function RootLayout({
       lang="en"
       className={`${openSans.variable} ${sourceCodePro.variable} ${stixTwoText.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text)] font-sans relative">
+      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text)] font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -112,14 +111,14 @@ export default async function RootLayout({
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[var(--chapter-accent)] focus:text-[var(--chapter-accent-contrast)] focus:font-mono focus:text-xs focus:font-bold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-[4px] focus:bg-[var(--accent)] focus:text-[var(--accent-contrast)] focus:font-mono focus:text-xs focus:font-semibold"
         >
           Skip to main content
         </a>
 
-        <JourneyProvider>
-          <JourneyChrome profile={data.profile}>{children}</JourneyChrome>
-        </JourneyProvider>
+        <MotionPreferenceProvider>
+          <SiteShell profile={data.profile}>{children}</SiteShell>
+        </MotionPreferenceProvider>
       </body>
     </html>
   );

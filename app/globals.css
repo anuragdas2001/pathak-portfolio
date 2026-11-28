@@ -1,86 +1,62 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   1. MASTER EDITORIAL DESIGN SYSTEM ("THE JOURNEY" v2)
-   Deep true-black base + per-chapter atmospheric color grading
+   PERSONAL PORTFOLIO — "THE JOURNEY"
+   Calm, dark, spacious editorial design system (8px grid)
    ========================================================================== */
 :root {
-  /* Core Base Tokens (WCAG AA verified) */
-  --bg: #050609;
-  --surface: #0b0e15;
-  --surface-elevated: #121723;
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --text: #f3f5f9;
-  --text-secondary: #b4bece;
-  --text-muted: #8b97ab;
-
-  /* Active Chapter Override Tokens (smooth 500ms cross-fade) */
-  --chapter-accent: #38bdf8;
-  --chapter-accent-2: #a78bfa;
-  --chapter-accent-contrast: #05080f;
-  --chapter-bg-tint: rgba(56, 189, 248, 0.08);
-  --chapter-canvas-bg: #050609;
-  --chapter-font-display: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
-
-  /* Motion Scale */
-  --motion-fast: 180ms;
-  --motion-base: 340ms;
-  --motion-mood: 520ms;
+  --bg: #0d0e10;
+  --surface: #14161a;
+  --line: #23262d;
+  --text: #e8e6e1;
+  --muted: #8b8f98;
+  --accent: #e8e6e1;
+  --accent-contrast: #0d0e10;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-border-base: var(--border);
+  --color-line: var(--line);
   --color-text: var(--text);
-  --color-text-muted: var(--text-muted);
-  --color-accent: var(--chapter-accent);
-  --color-accent-2: var(--chapter-accent-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
   --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-source-code-pro), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-serif: var(--font-stix-two), Georgia, Cambria, "Times New Roman", serif;
 }
 
-/* ==========================================================================
-   2. BASE & ACCESSIBILITY
-   ========================================================================== */
 html {
   background-color: var(--bg);
   color: var(--text);
-  scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
   overflow-x: clip;
 }
 
 body {
-  background-color: var(--chapter-canvas-bg);
+  background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  line-height: 1.65;
+  line-height: 1.7;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color var(--motion-mood) cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.chapter-section {
-  scroll-margin-top: 4rem;
 }
 
 ::selection {
-  background-color: var(--chapter-accent);
-  color: var(--chapter-accent-contrast);
+  background-color: var(--accent);
+  color: var(--accent-contrast);
 }
 
 :focus-visible {
-  outline: 2px solid var(--chapter-accent);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
+/* Subtle custom scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -88,153 +64,64 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
+  background: var(--line);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--chapter-accent);
+  background: var(--muted);
 }
 
-/* ==========================================================================
-   3. ARCHITECTURAL FRAMES, EDITORIAL SURFACES & BUTTONS
-   Sharp hairline architecture + chapter-colored top accent + tactile hover
-   ========================================================================== */
-.editorial-frame {
-  position: relative;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.032) 0%,
-    rgba(255, 255, 255, 0.012) 100%
-  );
-  border: 1px solid var(--border);
-  border-top: 2px solid color-mix(in srgb, var(--section-accent, var(--chapter-accent)) 78%, transparent);
-  backdrop-filter: blur(18px);
+/* Minimal card surface: thin 1px border, subtle hover, 4px corners */
+.calm-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
   transition:
-    transform var(--motion-base) cubic-bezier(0.22, 1, 0.36, 1),
-    border-color var(--motion-base) ease,
-    background-color var(--motion-base) ease,
-    box-shadow var(--motion-base) ease;
+    border-color 220ms ease,
+    background-color 220ms ease;
 }
 
-.editorial-frame:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-strong);
-  border-top-color: var(--section-accent, var(--chapter-accent));
-  box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--section-accent, var(--chapter-accent)) 45%, transparent);
+.calm-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
 }
 
-.editorial-btn-primary {
-  background-color: var(--chapter-accent);
-  color: var(--chapter-accent-contrast);
-  border: 1px solid var(--chapter-accent);
+.calm-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
   font-weight: 600;
-  border-radius: 9999px;
-  transition:
-    transform var(--motion-fast) ease,
-    filter var(--motion-fast) ease,
-    box-shadow var(--motion-fast) ease;
+  transition: opacity 180ms ease;
 }
 
-.editorial-btn-primary:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 0 34px -6px color-mix(in srgb, var(--chapter-accent) 60%, transparent);
+.calm-btn-primary:hover {
+  opacity: 0.9;
 }
 
-.editorial-btn-ghost {
-  background-color: rgba(255, 255, 255, 0.025);
+.calm-btn-ghost {
+  background-color: transparent;
   color: var(--text);
-  border: 1px solid var(--border-strong);
-  border-radius: 9999px;
-  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 4px;
   transition:
-    border-color var(--motion-fast) ease,
-    color var(--motion-fast) ease,
-    background-color var(--motion-fast) ease;
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
-.editorial-btn-ghost:hover {
-  border-color: var(--chapter-accent);
-  color: var(--chapter-accent);
-  background-color: rgba(255, 255, 255, 0.055);
+.calm-btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-/* ==========================================================================
-   4. PER-CHAPTER MOOD TEXTURES & ATMOSPHERES
-   ========================================================================== */
-.mood-paper-grid {
-  background-image:
-    radial-gradient(rgba(245, 158, 11, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 158, 11, 0.035) 1px, transparent 1px);
-  background-size: 28px 28px, 100% 36px;
+/* Teaching chapter dark chalkboard panel (calm matte surface, no glow) */
+.chalkboard-panel {
+  background-color: #121814;
+  border: 1px solid color-mix(in srgb, #8fbf91 28%, var(--line));
+  border-radius: 4px;
 }
 
-.mood-film-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 0);
-  background-size: 3px 3px;
-}
-
-.mood-chalkboard {
-  background:
-    radial-gradient(circle at 20% 20%, rgba(52, 211, 153, 0.1), transparent 55%),
-    linear-gradient(155deg, rgba(10, 26, 19, 0.94) 0%, rgba(6, 14, 10, 0.97) 100%);
-  border: 1px solid rgba(52, 211, 153, 0.28);
-  border-top: 2px solid #34d399;
-}
-
-.mood-cyber-bg {
-  background-color: #080c12;
-}
-
-.mood-cyber-grid {
-  background-image:
-    linear-gradient(to right, rgba(0, 255, 156, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 255, 156, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.mood-cyber-scanlines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 2px,
-    rgba(0, 0, 0, 0.25) 3px,
-    rgba(0, 0, 0, 0.25) 4px
-  );
-}
-
-/* Brief WCAG-safe glitch hover (<= 3 flashes, moderate contrast) */
-.cyber-glitch-hover:hover {
-  animation: cyber-glitch-brief 220ms steps(2, end) 1;
-}
-
-@keyframes cyber-glitch-brief {
-  0% {
-    text-shadow: 2px 0 #00ff9c, -2px 0 #00e5ff;
-  }
-  50% {
-    text-shadow: -2px 0 #00e5ff, 2px 0 #00ff9c;
-  }
-  100% {
-    text-shadow: none;
-  }
-}
-
-.mood-horizon-glow {
-  background:
-    radial-gradient(ellipse at 18% 28%, rgba(245, 158, 11, 0.14), transparent 48%),
-    radial-gradient(ellipse at 50% 14%, rgba(56, 189, 248, 0.17), transparent 52%),
-    radial-gradient(ellipse at 82% 28%, rgba(236, 72, 153, 0.14), transparent 48%);
-}
-
-/* ==========================================================================
-   5. REDUCED MOTION OVERRIDES
-   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
@@ -242,14 +129,5 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .editorial-frame:hover {
-    transform: none;
-  }
-
-  .cyber-glitch-hover:hover {
-    animation: none !important;
-    text-shadow: none !important;
   }
 }
