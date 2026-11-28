@@ -15,12 +15,14 @@ interface LawChapterProps {
   data: LawChapterData;
   showSubpageLink?: boolean;
   hideFooterNav?: boolean;
+  isStandalone?: boolean;
 }
 
 export function LawChapter({
   data,
   showSubpageLink = true,
   hideFooterNav = false,
+  isStandalone = false,
 }: LawChapterProps) {
   const { reducedMotion, skipAnimations } = useJourney();
   const inkLineRef = useRef<SVGLineElement>(null);
@@ -58,6 +60,7 @@ export function LawChapter({
       lenses={["legal"]}
       showSubpageLink={showSubpageLink}
       hideFooterNav={hideFooterNav}
+      isStandalone={isStandalone}
       enablePin={false}
     >
       <div ref={sectionBodyRef} className="space-y-10">

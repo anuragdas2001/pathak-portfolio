@@ -10,6 +10,7 @@ interface McaChapterProps {
   data: McaChapterData;
   showSubpageLink?: boolean;
   hideFooterNav?: boolean;
+  isStandalone?: boolean;
 }
 
 const SCRAMBLE_CHARS = "0123456789ABCDEF!@#$%*";
@@ -57,6 +58,7 @@ export function McaChapter({
   data,
   showSubpageLink = true,
   hideFooterNav = false,
+  isStandalone = false,
 }: McaChapterProps) {
   const [filter, setFilter] = useState<"ALL" | McaItem["kind"]>("ALL");
   const [terminalCmd, setTerminalCmd] = useState("");
@@ -127,6 +129,7 @@ export function McaChapter({
       lenses={["tech"]}
       showSubpageLink={showSubpageLink}
       hideFooterNav={hideFooterNav}
+      isStandalone={isStandalone}
       className="mood-cyber-bg"
       decorativeLayer={
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">

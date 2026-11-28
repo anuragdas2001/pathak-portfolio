@@ -9,6 +9,7 @@ interface CommunicationChapterProps {
   data: CommunicationChapterData;
   showSubpageLink?: boolean;
   hideFooterNav?: boolean;
+  isStandalone?: boolean;
 }
 
 function VoiceClipRingCard({
@@ -158,6 +159,7 @@ export function CommunicationChapter({
   data,
   showSubpageLink = true,
   hideFooterNav = false,
+  isStandalone = false,
 }: CommunicationChapterProps) {
   return (
     <ChapterSceneShell
@@ -166,6 +168,7 @@ export function CommunicationChapter({
       lenses={["teaching", "business", "legal", "media"]}
       showSubpageLink={showSubpageLink}
       hideFooterNav={hideFooterNav}
+      isStandalone={isStandalone}
     >
       <div className="space-y-10">
         {data.quotes.map((q) => (

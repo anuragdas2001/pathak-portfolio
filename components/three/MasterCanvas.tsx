@@ -12,6 +12,7 @@ interface WorldRigProps {
   scrollProgressRef: React.MutableRefObject<number>;
   activeIndexRef: React.MutableRefObject<number>;
   activeLensRef: React.MutableRefObject<LensId>;
+  isStandaloneRef: React.MutableRefObject<boolean>;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   particleCount: number;
   isHiddenRef: React.MutableRefObject<boolean>;
@@ -26,6 +27,7 @@ function JourneyWorldRig({
   scrollProgressRef,
   activeIndexRef,
   activeLensRef,
+  isStandaloneRef,
   pointerRef,
   particleCount,
   isHiddenRef,
@@ -42,13 +44,11 @@ function JourneyWorldRig({
   const fpsFramesRef = useRef(0);
   const fpsElapsedRef = useRef(0);
 
-  // Camera fly-through CatmullRomCurve3 passing waypoints 00 -> 10
   const cameraCurve = useMemo(() => {
     const pts = CHAPTER_REGISTRY.map((c) => new THREE.Vector3(...c.waypoint));
     return new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.45);
   }, []);
 
-  // Waypoint rings positioned along the trajectory for Future Goals camera fly-through
   const waypointRings = useMemo(() => {
     return CHAPTER_REGISTRY.slice(1, 10).map((chap, idx) => {
       const t = (idx + 1) / (CHAPTER_REGISTRY.length - 1);
@@ -121,24 +121,33 @@ function JourneyWorldRig({
 
     const idx = Math.min(CHAPTER_REGISTRY.length - 1, Math.max(0, activeIndexRef.current));
     const lens = activeLensRef.current;
+    const standalone = isStandaloneRef.current;
     const desiredHex =
       idx === 0 && lens !== "all" ? LENS_COLOR_MAP[lens] : CHAPTER_REGISTRY[idx]?.accent ?? "#38bdf8";
 
     targetColorRef.current.set(desiredHex);
     currentColorRef.current.lerp(targetColorRef.current, Math.min(1, delta * 3.0));
 
-    const progress = Math.min(1, Math.max(0, scrollProgressRef.current));
-    cameraCurve.getPointAt(progress, camTargetVec);
-    cameraCurve.getPointAt(Math.min(1, progress + 0.07), camLookVec);
+    const localScroll = Math.min(1, Math.max(0, scrollProgressRef.current));
 
-    // Restrained pointer parallax for LLB Law chapter (index 8)
+    // When on a dedicated chapter page, fly through a local parallax corridor centered on that chapter's waypoint
+    let curveProgress = localScroll;
+    if (standalone) {
+      const centerT = idx / (CHAPTER_REGISTRY.length - 1);
+      const span = 0.14;
+      curveProgress = Math.min(1, Math.max(0, centerT - span * 0.45 + localScroll * span));
+    }
+
+    cameraCurve.getPointAt(curveProgress, camTargetVec);
+    cameraCurve.getPointAt(Math.min(1, curveProgress + 0.07), camLookVec);
+
     const pointerStrength = idx === 8 ? 0.08 : 0.34;
     camDesiredVec.set(
       camTargetVec.x + pointerRef.current.x * pointerStrength,
       camTargetVec.y + pointerRef.current.y * pointerStrength * 0.55,
       camTargetVec.z
     );
-    state.camera.position.lerp(camDesiredVec, Math.min(1, delta * 2.5));
+    state.camera.position.lerp(camDesiredVec, Math.min(1, delta * 2.6));
     state.camera.lookAt(camLookVec.x * 0.45, camLookVec.y * 0.45, camLookVec.z - 2.6);
 
     const t = state.clock.elapsedTime;
@@ -146,7 +155,7 @@ function JourneyWorldRig({
     if (starfieldRef.current) {
       const mat = starfieldRef.current.material as THREE.PointsMaterial;
       mat.color.copy(currentColorRef.current);
-      starfieldRef.current.rotation.z = t * 0.018 + progress * 0.65;
+      starfieldRef.current.rotation.z = t * 0.018 + curveProgress * 0.65;
     }
 
     if (heroCoreRef.current) {
@@ -166,7 +175,7 @@ function JourneyWorldRig({
     if (osintGlobeRef.current) {
       osintGlobeRef.current.rotation.y = t * 0.22;
       osintGlobeRef.current.rotation.z = Math.sin(t * 0.18) * 0.12;
-      const mcaProximity = idx === 6 ? 0.32 : idx === 5 || idx === 7 ? 0.12 : 0.04;
+      const mcaProximity = idx === 6 ? 0.34 : idx === 5 || idx === 7 ? 0.12 : 0.04;
       osintGlobeRef.current.children.forEach((child) => {
         const mesh = child as THREE.Mesh;
         const mat = mesh.material as THREE.MeshBasicMaterial;
@@ -190,7 +199,6 @@ function JourneyWorldRig({
 
   return (
     <>
-      {/* Continuous Depth Starfield */}
       <points ref={starfieldRef} geometry={starGeometry}>
         <pointsMaterial
           size={0.036}
@@ -201,7 +209,6 @@ function JourneyWorldRig({
         />
       </points>
 
-      {/* Prologue Interactive Geodesic Core */}
       <group ref={heroCoreRef} position={[1.35, 0.15, 5.2]}>
         <mesh geometry={heroOrbGeometry}>
           <meshBasicMaterial wireframe transparent opacity={0.14} />
@@ -211,7 +218,6 @@ function JourneyWorldRig({
         </mesh>
       </group>
 
-      {/* MCA Decorative Wireframe OSINT Globe */}
       <group ref={osintGlobeRef} position={[1.4, -0.2, -7.8]}>
         <mesh geometry={globeGeometry}>
           <meshBasicMaterial color="#00ff9c" wireframe transparent opacity={0.08} />
@@ -221,7 +227,6 @@ function JourneyWorldRig({
         </mesh>
       </group>
 
-      {/* Chapter Waypoint Rings along the Camera Fly-Through */}
       <group ref={waypointGroupRef}>
         {waypointRings.map((ring) => (
           <mesh
@@ -230,12 +235,11 @@ function JourneyWorldRig({
             position={ring.position}
             scale={ring.radius}
           >
-            <meshBasicMaterial color={ring.accent} transparent opacity={0.14} />
+            <meshBasicMaterial color={ring.accent} transparent opacity={0.16} />
           </mesh>
         ))}
       </group>
 
-      {/* Chapter 09 Future Horizon Convergence Halo */}
       <group ref={horizonGateRef} position={[0, 0.7, -15.4]}>
         <mesh geometry={horizonHaloGeometry}>
           <meshBasicMaterial color="#38bdf8" transparent opacity={0.24} />
@@ -254,6 +258,7 @@ export function MasterCanvas() {
     scrollProgressRef,
     activeIndexRef,
     activeLensRef,
+    isStandaloneRef,
     pointerRef,
     activeChapter,
   } = useJourney();
@@ -279,7 +284,6 @@ export function MasterCanvas() {
 
   return (
     <>
-      {/* Mandatory CSS Gradient Atmospheric Fallback (also blends with 3D) */}
       <div
         aria-hidden="true"
         className="fixed inset-0 pointer-events-none z-0 transition-colors duration-500"
@@ -304,6 +308,7 @@ export function MasterCanvas() {
               scrollProgressRef={scrollProgressRef}
               activeIndexRef={activeIndexRef}
               activeLensRef={activeLensRef}
+              isStandaloneRef={isStandaloneRef}
               pointerRef={pointerRef}
               particleCount={particleCount}
               isHiddenRef={isHiddenRef}
@@ -324,4 +329,3 @@ export function MasterCanvas() {
     </>
   );
 }
-

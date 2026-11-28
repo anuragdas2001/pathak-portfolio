@@ -15,12 +15,14 @@ interface BusinessHrChapterProps {
   data: BusinessHrChapterData;
   showSubpageLink?: boolean;
   hideFooterNav?: boolean;
+  isStandalone?: boolean;
 }
 
 export function BusinessHrChapter({
   data,
   showSubpageLink = true,
   hideFooterNav = false,
+  isStandalone = false,
 }: BusinessHrChapterProps) {
   const { reducedMotion, skipAnimations } = useJourney();
   const [pillarFilter, setPillarFilter] = useState<
@@ -68,6 +70,7 @@ export function BusinessHrChapter({
       lenses={["business"]}
       showSubpageLink={showSubpageLink}
       hideFooterNav={hideFooterNav}
+      isStandalone={isStandalone}
     >
       <div className="space-y-12">
         {/* Self-Drawing BDM & HR Funnel Diagrams */}

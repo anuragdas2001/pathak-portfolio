@@ -9,6 +9,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import type { ChapterSlug, LensId } from "@/data/types";
 import { LENS_OPTIONS, getChapterIndex, getChapterMeta } from "@/lib/chapters";
 
@@ -21,11 +22,13 @@ interface JourneyContextValue {
   skipAnimations: boolean;
   setSkipAnimations: (skip: boolean) => void;
   enable3D: boolean;
+  isStandalonePage: boolean;
   scrollProgressRef: React.MutableRefObject<number>;
   activeIndexRef: React.MutableRefObject<number>;
   activeLensRef: React.MutableRefObject<LensId>;
+  isStandaloneRef: React.MutableRefObject<boolean>;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
-  jumpToChapter: (slug: ChapterSlug) => void;
+  jumpToChapter: (slug: ChapterSlug, opts?: { openPage?: boolean }) => void;
 }
 
 const JourneyContext = createContext<JourneyContextValue | null>(null);
@@ -45,8 +48,21 @@ function detectWebGLSupport(): boolean {
   }
 }
 
+function getSlugFromPathname(pathname: string): ChapterSlug | null {
+  if (!pathname.startsWith("/chapters/")) return null;
+  const slug = pathname.replace("/chapters/", "").split("/")[0] as ChapterSlug;
+  return slug || null;
+}
+
 export function JourneyProvider({ children }: { children: React.ReactNode }) {
-  const [activeChapter, setActiveChapter] = useState<ChapterSlug>("prologue");
+  const pathname = usePathname();
+  const router = useRouter();
+  const routeSlug = getSlugFromPathname(pathname);
+  const isStandalonePage = Boolean(routeSlug);
+
+  const [homeActiveChapter, setHomeActiveChapter] = useState<ChapterSlug>("prologue");
+  const activeChapter: ChapterSlug = routeSlug ?? homeActiveChapter;
+
   const [activeLens, setActiveLens] = useState<LensId>("all");
   const [reducedMotion, setReducedMotion] = useState(false);
   const [skipAnimations, setSkipAnimations] = useState(false);
@@ -55,6 +71,7 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
   const scrollProgressRef = useRef(0);
   const activeIndexRef = useRef(0);
   const activeLensRef = useRef<LensId>("all");
+  const isStandaloneRef = useRef(isStandalonePage);
   const pointerRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -117,12 +134,12 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
       window.removeEventListener("scroll", updateScroll);
       window.removeEventListener("resize", updateScroll);
     };
-  }, []);
+  }, [pathname]);
 
-  // Sync active chapter theme tokens across document root
   useEffect(() => {
     const meta = getChapterMeta(activeChapter);
     activeIndexRef.current = getChapterIndex(activeChapter);
+    isStandaloneRef.current = isStandalonePage;
 
     const lensSwatch = LENS_OPTIONS.find((l) => l.id === activeLens);
     const accent =
@@ -135,25 +152,66 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
     root.style.setProperty("--chapter-accent-2", meta.accent2);
     root.style.setProperty("--chapter-accent-contrast", meta.accentContrast);
     root.style.setProperty("--chapter-bg-tint", meta.bgTint);
-  }, [activeChapter, activeLens]);
+  }, [activeChapter, activeLens, isStandalonePage]);
 
   useEffect(() => {
     activeLensRef.current = activeLens;
   }, [activeLens]);
 
-  const jumpToChapter = useCallback(
+  const setActiveChapter = useCallback(
     (slug: ChapterSlug) => {
+      if (!isStandalonePage) {
+        setHomeActiveChapter(slug);
+      }
+    },
+    [isStandalonePage]
+  );
+
+  const jumpToChapter = useCallback(
+    (slug: ChapterSlug, opts?: { openPage?: boolean }) => {
+      if (slug === "prologue") {
+        if (pathname === "/") {
+          window.scrollTo({
+            top: 0,
+            behavior: reducedMotion || skipAnimations ? "auto" : "smooth",
+          });
+          setHomeActiveChapter("prologue");
+        } else {
+          router.push("/");
+        }
+        return;
+      }
+
+      if (slug === "contact") {
+        const contactEl = document.getElementById("contact");
+        if (pathname === "/" && contactEl) {
+          contactEl.scrollIntoView({
+            behavior: reducedMotion || skipAnimations ? "auto" : "smooth",
+          });
+          setHomeActiveChapter("contact");
+        } else {
+          router.push("/#contact");
+        }
+        return;
+      }
+
+      // Dedicated chapter page navigation when requested or when already browsing chapter pages
+      if (opts?.openPage || isStandalonePage) {
+        router.push(`/chapters/${slug}`);
+        return;
+      }
+
       const target = document.getElementById(slug);
       if (target) {
         target.scrollIntoView({
           behavior: reducedMotion || skipAnimations ? "auto" : "smooth",
         });
-        setActiveChapter(slug);
+        setHomeActiveChapter(slug);
       } else {
-        window.location.href = `/#${slug}`;
+        router.push(`/chapters/${slug}`);
       }
     },
-    [reducedMotion, skipAnimations]
+    [isStandalonePage, pathname, reducedMotion, router, skipAnimations]
   );
 
   const value = useMemo<JourneyContextValue>(
@@ -166,13 +224,24 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
       skipAnimations,
       setSkipAnimations,
       enable3D: enable3D && !skipAnimations,
+      isStandalonePage,
       scrollProgressRef,
       activeIndexRef,
       activeLensRef,
+      isStandaloneRef,
       pointerRef,
       jumpToChapter,
     }),
-    [activeChapter, activeLens, reducedMotion, skipAnimations, enable3D, jumpToChapter]
+    [
+      activeChapter,
+      setActiveChapter,
+      activeLens,
+      reducedMotion,
+      skipAnimations,
+      enable3D,
+      isStandalonePage,
+      jumpToChapter,
+    ]
   );
 
   return <JourneyContext.Provider value={value}>{children}</JourneyContext.Provider>;

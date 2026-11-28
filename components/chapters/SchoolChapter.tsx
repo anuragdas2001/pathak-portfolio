@@ -15,12 +15,14 @@ interface SchoolChapterProps {
   data: SchoolChapterData;
   showSubpageLink?: boolean;
   hideFooterNav?: boolean;
+  isStandalone?: boolean;
 }
 
 export function SchoolChapter({
   data,
   showSubpageLink = true,
   hideFooterNav = false,
+  isStandalone = false,
 }: SchoolChapterProps) {
   const { reducedMotion, skipAnimations } = useJourney();
   const [selectedTab, setSelectedTab] = useState<string>("All");
@@ -77,6 +79,7 @@ export function SchoolChapter({
       lenses={["tech", "media", "teaching", "legal", "business"]}
       showSubpageLink={showSubpageLink}
       hideFooterNav={hideFooterNav}
+      isStandalone={isStandalone}
       decorativeLayer={
         <div
           aria-hidden="true"

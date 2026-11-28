@@ -11,12 +11,14 @@ interface FutureChapterProps {
   data: FutureChapterData;
   showSubpageLink?: boolean;
   hideFooterNav?: boolean;
+  isStandalone?: boolean;
 }
 
 export function FutureChapter({
   data,
   showSubpageLink = true,
   hideFooterNav = false,
+  isStandalone = false,
 }: FutureChapterProps) {
   const { jumpToChapter } = useJourney();
 
@@ -29,6 +31,7 @@ export function FutureChapter({
       lenses={["tech", "media", "business", "legal", "teaching"]}
       showSubpageLink={showSubpageLink}
       hideFooterNav={hideFooterNav}
+      isStandalone={isStandalone}
       decorativeLayer={
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none mood-horizon-glow" />
       }

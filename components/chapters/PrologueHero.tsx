@@ -2,13 +2,14 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, FileText, Mail, Sparkles } from "lucide-react";
 import type { LensId, ProfileData } from "@/data/types";
-import { LENS_OPTIONS } from "@/lib/chapters";
+import { CHAPTER_REGISTRY, LENS_OPTIONS } from "@/lib/chapters";
 import { useJourney } from "@/components/journey/JourneyContext";
 import { MagneticButton } from "@/components/journey/MagneticButton";
 
@@ -184,15 +185,16 @@ export function PrologueHero({ profile }: PrologueHeroProps) {
   const parts = profile.name.split(" ");
   const firstName = parts[0] ?? profile.name;
   const lastName = parts.slice(1).join(" ") || "Journey";
+  const chapterPages = CHAPTER_REGISTRY.filter((c) => c.hasSubPage);
 
   return (
     <section
       ref={heroRef}
       id="prologue"
       aria-labelledby="prologue-heading"
-      className="chapter-section relative w-full min-h-[calc(100vh-3.5rem)] flex items-center py-14 sm:py-20 px-4 sm:px-6 lg:px-12"
+      className="chapter-section relative w-full min-h-[calc(100vh-3.5rem)] flex items-center py-12 sm:py-18 px-4 sm:px-6 lg:px-12"
     >
-      <div className="relative z-10 max-w-6xl mx-auto w-full space-y-14">
+      <div className="relative z-10 max-w-6xl mx-auto w-full space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left: Editorial Hero Statement & Lens Swatch Selector */}
           <div className="lg:col-span-6 space-y-7">
@@ -278,24 +280,20 @@ export function PrologueHero({ profile }: PrologueHeroProps) {
               </div>
             </div>
 
-            {/* TL;DR Role Strip */}
+            {/* TL;DR Role Links -> Open Dedicated Chapter Pages */}
             <nav
-              aria-label="Role jump links"
+              aria-label="Dedicated chapter pages by role"
               className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-[var(--text-muted)]"
             >
               {profile.tldrRoles.map((role) => (
-                <a
+                <Link
                   key={role.label}
-                  href={role.anchor}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    jumpToChapter(role.chapterSlug);
-                  }}
+                  href={`/chapters/${role.chapterSlug}`}
                   className="inline-flex items-center gap-1 py-1.5 hover:text-[var(--chapter-accent)] transition-colors"
                 >
                   <span>{role.label}</span>
                   <ArrowRight className="h-3 w-3 opacity-65" aria-hidden="true" />
-                </a>
+                </Link>
               ))}
             </nav>
 
@@ -309,9 +307,17 @@ export function PrologueHero({ profile }: PrologueHeroProps) {
                 }}
                 className="journey-btn-primary inline-flex items-center gap-2 px-6 min-h-[46px] font-mono text-xs uppercase tracking-wider"
               >
-                <span>Start the Journey</span>
+                <span>Scroll Down</span>
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </MagneticButton>
+
+              <Link
+                href="/chapters/school"
+                className="journey-btn-ghost inline-flex items-center gap-2 px-5 min-h-[46px] font-mono text-xs uppercase tracking-wider"
+              >
+                <span>Chapter 01 Page</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
 
               {profile.resumePath ? (
                 <MagneticButton
@@ -320,7 +326,7 @@ export function PrologueHero({ profile }: PrologueHeroProps) {
                   className="journey-btn-ghost inline-flex items-center gap-2 px-5 min-h-[46px] font-mono text-xs uppercase tracking-wider"
                 >
                   <FileText className="h-4 w-4" aria-hidden="true" />
-                  <span>Download Resume</span>
+                  <span>Resume</span>
                 </MagneticButton>
               ) : (
                 <MagneticButton
@@ -338,14 +344,13 @@ export function PrologueHero({ profile }: PrologueHeroProps) {
             </div>
           </div>
 
-          {/* Right: Typography + Layered Parallax Centerpiece (Portrait Slot Ready) */}
+          {/* Right: Typography + Layered Parallax Centerpiece */}
           <div className="lg:col-span-6">
             <div
               onMouseMove={handleStageMouseMove}
               onMouseLeave={() => setMouseNorm({ x: 0, y: 0 })}
-              className="relative h-[410px] sm:h-[480px] w-full flex items-center justify-center"
+              className="relative h-[410px] sm:h-[470px] w-full flex items-center justify-center"
             >
-              {/* Layer 1 (Background): Lens-reactive aura */}
               <div
                 aria-hidden="true"
                 data-scroll-y="-18"
@@ -355,7 +360,6 @@ export function PrologueHero({ profile }: PrologueHeroProps) {
                 }}
               />
 
-              {/* Layer 2 (Midground): Architectural orbital rings */}
               <div
                 aria-hidden="true"
                 data-scroll-y="-34"
@@ -368,7 +372,6 @@ export function PrologueHero({ profile }: PrologueHeroProps) {
                 <div className="absolute h-96 w-96 rounded-full border border-white/[0.06]" />
               </div>
 
-              {/* Layer 3 (Subject): Transparent Cutout Portrait slot OR Typography Monogram */}
               <motion.div
                 animate={allowMotion ? { x: mouseNorm.x * 10, y: mouseNorm.y * 10 } : { x: 0, y: 0 }}
                 transition={{ type: "spring", stiffness: 200, damping: 24 }}
@@ -406,7 +409,11 @@ export function PrologueHero({ profile }: PrologueHeroProps) {
                         {profile.name}
                       </div>
                       <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                        <Sparkles className="h-3 w-3" style={{ color: activeSwatch.color }} aria-hidden="true" />
+                        <Sparkles
+                          className="h-3 w-3"
+                          style={{ color: activeSwatch.color }}
+                          aria-hidden="true"
+                        />
                         <span>4 Movements · 9 Chapters</span>
                       </div>
                     </div>
@@ -417,7 +424,6 @@ export function PrologueHero({ profile }: PrologueHeroProps) {
                 )}
               </motion.div>
 
-              {/* Layer 4 (Foreground): Floating Chapter Symbol Props */}
               {HERO_SYMBOLS.map((prop) => {
                 const highlighted = activeLens === "all" || activeLens === prop.lens;
                 return (
@@ -457,19 +463,41 @@ export function PrologueHero({ profile }: PrologueHeroProps) {
           </div>
         </div>
 
-        {/* Overlapping Parallel-Track Journey Spine */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-[var(--border)] pt-6">
-          {profile.spineTracks.map((track) => (
-            <div key={track.label} className="space-y-1">
-              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--chapter-accent)]">
-                {track.label}
-              </div>
-              <div className="text-xs text-[var(--text-secondary)]">{track.span}</div>
-            </div>
-          ))}
+        {/* Dedicated Chapter Pages Quick Directory */}
+        <div className="space-y-4 border-t border-[var(--border)] pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+              9 Dedicated Chapter Pages · Scroll-Down Parallax Scenes
+            </span>
+            <span className="font-mono text-[11px] text-[var(--chapter-accent)]">
+              Scroll below for full timeline, or open any chapter directly
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2">
+            {chapterPages.map((chap) => {
+              const matches = activeLens === "all" || chap.lenses.includes(activeLens);
+              return (
+                <Link
+                  key={chap.slug}
+                  href={`/chapters/${chap.slug}`}
+                  className={`group rounded-lg border border-[var(--border)] bg-[var(--surface)]/75 px-3 py-2.5 min-h-[56px] flex flex-col justify-between transition-all hover:border-[var(--border-strong)] ${
+                    matches ? "opacity-100" : "opacity-35"
+                  }`}
+                  style={{ borderTop: `2px solid ${chap.accent}` }}
+                >
+                  <span className="font-mono text-[10px]" style={{ color: chap.accent }}>
+                    {chap.number}
+                  </span>
+                  <span className="font-mono text-xs font-medium text-[var(--text)] truncate group-hover:underline">
+                    {chap.shortLabel}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

@@ -11,6 +11,7 @@ interface CollegeChapterProps {
   data: CollegeChapterData;
   showSubpageLink?: boolean;
   hideFooterNav?: boolean;
+  isStandalone?: boolean;
 }
 
 function TiltIdCard({ children }: { children: React.ReactNode }) {
@@ -45,6 +46,7 @@ export function CollegeChapter({
   data,
   showSubpageLink = true,
   hideFooterNav = false,
+  isStandalone = false,
 }: CollegeChapterProps) {
   return (
     <ChapterSceneShell
@@ -53,6 +55,7 @@ export function CollegeChapter({
       lenses={["tech", "business", "media"]}
       showSubpageLink={showSubpageLink}
       hideFooterNav={hideFooterNav}
+      isStandalone={isStandalone}
     >
       <div className="space-y-12">
         {/* Hairline Stat Row */}

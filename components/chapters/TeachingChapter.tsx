@@ -15,12 +15,14 @@ interface TeachingChapterProps {
   data: TeachingChapterData;
   showSubpageLink?: boolean;
   hideFooterNav?: boolean;
+  isStandalone?: boolean;
 }
 
 export function TeachingChapter({
   data,
   showSubpageLink = true,
   hideFooterNav = false,
+  isStandalone = false,
 }: TeachingChapterProps) {
   const { reducedMotion, skipAnimations } = useJourney();
   const chalkPathRef = useRef<SVGPathElement>(null);
@@ -58,6 +60,7 @@ export function TeachingChapter({
       lenses={["teaching", "tech"]}
       showSubpageLink={showSubpageLink}
       hideFooterNav={hideFooterNav}
+      isStandalone={isStandalone}
     >
       <div ref={boardRef} className="space-y-10">
         {/* Chalkboard Teaching Philosophy */}

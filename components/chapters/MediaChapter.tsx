@@ -26,6 +26,7 @@ interface MediaChapterProps {
   data: MediaChapterData;
   showSubpageLink?: boolean;
   hideFooterNav?: boolean;
+  isStandalone?: boolean;
 }
 
 function AccessibleAudioPlayer({ item }: { item: MediaProjectItem }) {
@@ -270,6 +271,7 @@ export function MediaChapter({
   data,
   showSubpageLink = true,
   hideFooterNav = false,
+  isStandalone = false,
 }: MediaChapterProps) {
   const { reducedMotion, skipAnimations } = useJourney();
   const [selectedProject, setSelectedProject] = useState<MediaProjectItem | null>(null);
@@ -320,6 +322,7 @@ export function MediaChapter({
       lenses={["media"]}
       showSubpageLink={showSubpageLink}
       hideFooterNav={hideFooterNav}
+      isStandalone={isStandalone}
       decorativeLayer={
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none mood-film-grain" />
       }
